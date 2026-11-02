@@ -8,6 +8,7 @@ import { Bouton, Champ, Etiquette, cx } from "@/components/ui";
 import { useStore } from "@/lib/store";
 import { offresWeb } from "@/config/offres";
 import { genererSite } from "@/lib/generateur";
+import { siteMemorise } from "@/lib/ia/client";
 import type { Compte } from "@/lib/types";
 
 function Formulaire() {
@@ -25,7 +26,7 @@ function Formulaire() {
     e.preventDefault();
     inscrireVide(nom, email, entreprise || "Mon entreprise", offre);
     if (projet) {
-      const g = genererSite(projet);
+      const g = siteMemorise(projet) ?? genererSite(projet);
       // l'état vient d'être remplacé : on laisse React l'appliquer avant de créer le site
       setTimeout(() => {
         const id = creerSite({ nom: g.nom, type: "ia", pile: "Créateur IA", genere: g });

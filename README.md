@@ -57,6 +57,24 @@ STATIC_EXPORT=1 pnpm build
 9. **Empreinte carbone** affichée pour chaque site.
 10. Factures électroniques **Factur-X**.
 
+## Créateur IA avec Claude
+
+Le créateur de sites utilise l'API Claude quand une clé est configurée : textes, structure des sections, palette, typographie et mise en page sont alors pensés pour chaque description. Sans clé, le générateur intégré (`src/lib/generateur.ts`) prend le relais.
+
+```bash
+cp .env.example .env.local
+# puis renseignez ANTHROPIC_API_KEY (https://console.anthropic.com/)
+```
+
+| Quoi | Où |
+| --- | --- |
+| Consignes de rédaction et de direction artistique | `src/lib/ia/claude.ts` (`CONSIGNES`) |
+| Schéma imposé à la réponse et normalisation | `src/lib/ia/schema.ts` |
+| Routes d'API | `src/app/api/generer/route.api.ts`, `src/app/api/modifier/route.api.ts` |
+| Modèle | variable `ANTHROPIC_MODEL` (par défaut `claude-sonnet-5-5`) |
+
+Garde-fous : description limitée à 800 caractères, 8 générations et 40 modifications par adresse IP toutes les 10 minutes (limite en mémoire, à remplacer par Redis en production), coordonnées jamais inventées (champs à compléter entre crochets), contraste du texte vérifié après la réponse. L'export statique (`STATIC_EXPORT=1`) n'inclut pas les routes d'API : la démo statique utilise le générateur intégré.
+
 ## Personnaliser
 
 | Quoi | Où |
@@ -65,7 +83,7 @@ STATIC_EXPORT=1 pnpm build
 | Offres, prix, comparatif, extensions de domaine | `src/config/offres.ts` |
 | Couleurs et typographie | `src/app/globals.css` (bloc `@theme`) : famille « nuit » pour le site public (mode sombre chaud), jetons historiques pour l'espace client (« lagon » = accent sable #C9A97C) |
 | Logo et favicons | `public/marque/`, `public/favicon.svg`, `public/favicon.ico`, `public/apple-touch-icon.png` |
-| Modèles du créateur IA | `src/lib/generateur.ts` |
+| Modèles du créateur IA (sans clé API) | `src/lib/generateur.ts` |
 | Données de démonstration | `src/lib/donnees-demo.ts` |
 
 ## Arborescence

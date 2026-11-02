@@ -7,7 +7,8 @@ import { TitrePage } from "@/components/app/Coque";
 import { ApercuSite } from "@/components/ApercuSite";
 import { Bouton, Carte, Pastille, cx } from "@/components/ui";
 import { useStore } from "@/lib/store";
-import { genererSite, modifierSite, exemplesPrompts, type SiteGenere } from "@/lib/generateur";
+import { exemplesPrompts, type SiteGenere } from "@/lib/generateur";
+import { genererSiteIA, modifierSiteIA } from "@/lib/ia/client";
 
 interface Message { qui: "vous" | "ia"; texte: string }
 
@@ -39,14 +40,18 @@ function Createur() {
   async function generer(texte = description) {
     if (!texte.trim()) return;
     setEnCours(true);
-    await new Promise((r) => setTimeout(r, 1600));
-    const g = genererSite(texte);
+    const { site: g, erreur } = await genererSiteIA(texte);
+    if (erreur) {
+      setMessages((m) => [...m, { qui: "ia", texte: erreur }]);
+      setEnCours(false);
+      return;
+    }
     consommerCredits(5);
     setGenere(g);
     setHistorique([]);
     setMessages([
       { qui: "vous", texte },
-      { qui: "ia", texte: `Voici une première version pour « ${g.nom} » (secteur : ${g.secteur.toLowerCase()}). ${g.sections.length} sections, textes rédigés, palette adaptée. Que voulez-vous ajuster ?` },
+      { qui: "ia", texte: `Voici une première version pour « ${g.nom} » : ${g.sections.length} sections, textes rédigés et direction artistique adaptés à votre activité. Les éléments entre crochets sont à compléter. Que voulez-vous ajuster ?` },
     ]);
     setEnCours(false);
     setModifie(true);
@@ -57,8 +62,7 @@ function Createur() {
     setSaisie("");
     setMessages((m) => [...m, { qui: "vous", texte }]);
     setEnCours(true);
-    await new Promise((r) => setTimeout(r, 700));
-    const { site, reponse } = modifierSite(genere, texte);
+    const { site, reponse } = await modifierSiteIA(genere, texte);
     setHistorique((h) => [...h, genere]);
     setGenere(site);
     consommerCredits(1);
