@@ -451,10 +451,10 @@ export function CorpsDeMetier() {
   return (
     <section id="metiers" className="scroll-mt-20 border-t border-creme/[0.06]">
       <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-        <TitreSection surtitre="Corps de métier" affirmation="Choisissez votre métier." precision="Le logiciel se prépare pour vous." />
+        <TitreSection surtitre="Corps de métier" affirmation="Dites-nous votre métier." precision="Le logiciel se prépare pour vous." />
         <Apparition delai={60}>
           <div className="mt-10 max-w-xl">
-            <label htmlFor="activite" className="text-sm text-taupe">Décrivez votre activité, ou choisissez votre métier :</label>
+            <label htmlFor="activite" className="text-sm text-taupe">Décrivez votre activité en quelques mots :</label>
             <input
               id="activite"
               value={phrase}
@@ -467,24 +467,8 @@ export function CorpsDeMetier() {
               className="mt-2 h-12 w-full rounded-full border border-creme/10 bg-nuit-2 px-5 text-[15px] text-creme outline-none placeholder:text-taupe-2 focus:border-lagon/50"
             />
             <p className="mt-2 min-h-5 font-mono text-[12.5px] text-or" aria-live="polite">
-              {reconnu ? `Reconnu : ${metiersLogiciel.find((x) => x.cle === reconnu)?.nom}` : phrase.trim().length >= 3 ? "Pas reconnu : choisissez votre métier ci-dessous." : ""}
+              {reconnu ? `Reconnu : ${metiersLogiciel.find((x) => x.cle === reconnu)?.nom}` : phrase.trim().length >= 3 ? "Pas encore reconnu : essayez « plombier », « électricien », « nettoyage », « paysagiste »…" : `Exemple : ${metiersLogiciel.find((x) => x.cle === choix)?.nom}`}
             </p>
-          </div>
-          <div role="radiogroup" aria-label="Métier" className="mt-4 flex flex-wrap gap-2">
-            {metiersLogiciel.map((x) => (
-              <button
-                key={x.cle}
-                role="radio"
-                aria-checked={choix === x.cle}
-                onClick={() => setChoix(x.cle)}
-                className={cx(
-                  "h-10 cursor-pointer rounded-full px-4 text-sm transition focus-visible:outline-2 focus-visible:outline-lagon",
-                  choix === x.cle ? "bg-creme text-nuit" : "border border-creme/10 text-taupe hover:text-creme",
-                )}
-              >
-                {x.nom}
-              </button>
-            ))}
           </div>
         </Apparition>
         <Apparition delai={120} className="mt-8 grid gap-4 md:grid-cols-[1fr_1.1fr]">
