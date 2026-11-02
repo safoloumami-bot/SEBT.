@@ -100,3 +100,62 @@ export const comparatifLogiciel: { label: string; valeurs: [string, string, stri
   { label: "Hébergement dédié", valeurs: ["—", "—", "—", "Possible"] },
   { label: "Accompagnement et SLA", valeurs: ["—", "—", "—", "Oui"] },
 ];
+
+/** Corps de métier (repris de packages/core/src/trades.ts du dépôt Quercy, version courte). */
+export interface MetierLogiciel {
+  cle: string;
+  nom: string;
+  exemple: string;
+  prestations: { nom: string; prix: string; tva: string }[];
+  decennale: boolean;
+  tvaTravaux: boolean;
+  assistant: string;
+}
+
+export const metiersLogiciel: MetierLogiciel[] = [
+  {
+    cle: "cleaning", nom: "Nettoyage", exemple: "Bureaux, copropriétés, vitres, fins de chantier", decennale: false, tvaTravaux: false,
+    prestations: [{ nom: "Entretien de bureaux", prix: "28 € / h", tva: "20 %" }, { nom: "Parties communes (passage)", prix: "90 €", tva: "20 %" }, { nom: "Nettoyage de vitres", prix: "4 € / m²", tva: "20 %" }],
+    assistant: "Contrats d'entretien, passages planifiés et pointés, contrôles qualité.",
+  },
+  {
+    cle: "plumbing", nom: "Plomberie", exemple: "Dépannage, sanitaires, chauffe-eau, chaudières, PAC", decennale: true, tvaTravaux: true,
+    prestations: [{ nom: "Recherche de fuite", prix: "150 €", tva: "10 %" }, { nom: "Chaudière gaz à condensation", prix: "4 500 €", tva: "20 %" }, { nom: "Pompe à chaleur air/eau", prix: "12 000 €", tva: "5,5 %" }],
+    assistant: "Sait qu'une chaudière fioul ou gaz est à 20 % depuis mars 2025, et qu'un dépannage au-delà de 150 € TTC exige un devis.",
+  },
+  {
+    cle: "electrical", nom: "Électricité", exemple: "Dépannage, mise aux normes, rénovation", decennale: true, tvaTravaux: true,
+    prestations: [{ nom: "Mise aux normes du tableau", prix: "1 200 €", tva: "10 %" }, { nom: "Création d'un point lumineux", prix: "120 €", tva: "10 %" }, { nom: "Recherche de panne", prix: "120 €", tva: "10 %" }],
+    assistant: "Connaît la NF C 15-100 et rappelle l'attestation Consuel quand il le faut.",
+  },
+  {
+    cle: "masonry", nom: "Maçonnerie", exemple: "Murs, dalles, ouvertures, extensions", decennale: true, tvaTravaux: true,
+    prestations: [{ nom: "Ouverture de mur porteur", prix: "3 500 €", tva: "10 %" }, { nom: "Mur en parpaings", prix: "70 € / m²", tva: "10 %" }, { nom: "Évacuation des gravats", prix: "250 €", tva: "10 %" }],
+    assistant: "Signale qu'un agrandissement de plus de 10 % de la surface repasse à 20 %.",
+  },
+  {
+    cle: "painting", nom: "Peinture", exemple: "Peinture, papier peint, cloisons, ravalement", decennale: false, tvaTravaux: true,
+    prestations: [{ nom: "Murs et plafonds (2 couches)", prix: "28 € / m²", tva: "10 %" }, { nom: "Cloison en plaques de plâtre", prix: "45 € / m²", tva: "10 %" }, { nom: "Ravalement de façade", prix: "60 € / m²", tva: "10 %" }],
+    assistant: "Distingue la peinture décorative des travaux soumis à la décennale.",
+  },
+  {
+    cle: "carpentry", nom: "Menuiserie", exemple: "Portes, fenêtres, agencement, parquets", decennale: true, tvaTravaux: true,
+    prestations: [{ nom: "Porte intérieure posée", prix: "450 €", tva: "10 %" }, { nom: "Fenêtre double vitrage", prix: "900 €", tva: "5,5 %" }, { nom: "Dressing sur mesure", prix: "2 500 €", tva: "10 %" }],
+    assistant: "Rappelle qu'un meuble livré sans pose est à 20 %.",
+  },
+  {
+    cle: "roofing", nom: "Couverture", exemple: "Toitures, zinguerie, isolation des combles", decennale: true, tvaTravaux: true,
+    prestations: [{ nom: "Recherche de fuite et bâchage", prix: "350 €", tva: "10 %" }, { nom: "Réfection en tuiles", prix: "120 € / m²", tva: "10 %" }, { nom: "Isolation des combles", prix: "40 € / m²", tva: "5,5 %" }],
+    assistant: "Pense aux protections pour le travail en hauteur dans les devis.",
+  },
+  {
+    cle: "landscaping", nom: "Paysage", exemple: "Création, entretien, taille, élagage", decennale: false, tvaTravaux: false,
+    prestations: [{ nom: "Tonte et entretien", prix: "40 € / h", tva: "20 %" }, { nom: "Élagage d'arbre", prix: "450 €", tva: "20 %" }, { nom: "Création de massif", prix: "60 € / m²", tva: "20 %" }],
+    assistant: "Connaît les règles des services à la personne pour les particuliers.",
+  },
+  {
+    cle: "multiservice", nom: "Multiservice", exemple: "Petits travaux, serrurerie, dépannage", decennale: true, tvaTravaux: true,
+    prestations: [{ nom: "Remplacement de serrure", prix: "180 €", tva: "10 %" }, { nom: "Petite intervention plomberie", prix: "120 €", tva: "10 %" }, { nom: "Montage de meubles", prix: "40 € / h", tva: "20 %" }],
+    assistant: "Applique le bon taux selon que le travail touche ou non le logement.",
+  },
+];

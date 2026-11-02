@@ -7,6 +7,7 @@ const colonnes = [
     titre: "Logiciel",
     liens: [
       ["Modules", "/#modules"],
+      ["Corps de métier", "/#metiers"],
       ["Assistant IA", "/#assistant"],
       ["Application terrain", "/#terrain"],
       ["Tarifs", "/tarifs"],

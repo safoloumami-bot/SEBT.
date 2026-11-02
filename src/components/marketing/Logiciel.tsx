@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { LienBouton, cx } from "@/components/ui";
 import { marque, liensLogiciel } from "@/config/marque";
-import { categories, comparatifLogiciel, joursEssai, modules, offresLogiciel, prixParMois, type CategorieModule } from "@/config/logiciel";
+import { categories, comparatifLogiciel, joursEssai, metiersLogiciel, modules, offresLogiciel, prixParMois, type CategorieModule } from "@/config/logiciel";
 import { Apparition } from "./Apparition";
 import { Fragment, TitreSection } from "./Sections";
 
@@ -163,7 +163,7 @@ export function PromessesLogiciel() {
   const items = [
     ["13 modules", "activez ceux qu'il vous faut"],
     ["Factures Factur-X", "PDF, envoi, relances, paiement"],
-    ["Navigateur et bureau", "Windows, macOS, Linux"],
+    ["9 métiers préréglés", "catalogue, devis, assistant"],
     ["Application terrain", "pour vos équipes, même hors réseau"],
   ];
   return (
@@ -435,42 +435,73 @@ export function Terrain() {
   );
 }
 
-/* ---------- Exemple métier : propreté ---------- */
+/* ---------- Corps de métier ---------- */
 
-export function Metier() {
-  const etapes = [
-    ["Chiffrage", "Heures, déplacements, produits et marge : le prix conseillé se calcule en direct."],
-    ["Devis", "Créé depuis le chiffrage, envoyé et accepté en ligne."],
-    ["Contrat", "Ponctuel ou à l'année, reconduction et révision des prix gérées."],
-    ["Planning", "Les passages se planifient seuls, l'agent les retrouve sur son téléphone."],
-    ["Facture du mois", "Une facture par client, passages manqués déduits, jamais facturés deux fois."],
+export function CorpsDeMetier() {
+  const [choix, setChoix] = useState(metiersLogiciel[0]!.cle);
+  const m = metiersLogiciel.find((x) => x.cle === choix) ?? metiersLogiciel[0]!;
+  const prepare = [
+    "Les modules utiles à votre métier, déjà activés",
+    "Un catalogue de prestations types, prix et TVA à ajuster",
+    ...(m.decennale ? ["La mention de votre assurance décennale sur les devis et factures"] : []),
+    ...(m.tvaTravaux ? ["La mention de TVA réduite des travaux, ajoutée quand une ligne est à 10 % ou 5,5 %"] : []),
   ];
   return (
-    <section className="border-t border-creme/[0.06]">
+    <section id="metiers" className="scroll-mt-20 border-t border-creme/[0.06]">
       <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-        <TitreSection surtitre="Exemple : entreprises de propreté" affirmation="Du chiffrage à la facture, sans rien ressaisir." precision="Pensé pour les métiers de terrain." />
-        <ol className="mt-14 grid gap-8 md:grid-cols-5">
-          {etapes.map(([t, d], i) => (
-            <Apparition as="li" key={t} delai={i * 70} className="relative">
-              <span className="grid size-11 place-items-center rounded-full border-2 border-lagon font-medium text-or">{i + 1}</span>
-              {i < etapes.length - 1 && <span aria-hidden className="absolute top-[22px] right-2 left-16 hidden border-t border-creme/10 md:block" />}
-              <h3 className="mt-5 font-medium text-creme">{t}</h3>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-taupe">{d}</p>
-            </Apparition>
-          ))}
-        </ol>
-        <Apparition delai={120} className="mt-12 grid gap-4 rounded-2xl border border-creme/[0.08] bg-nuit-2 p-6 md:grid-cols-[1fr_1.4fr] md:items-center">
-          <div>
-            <p className="font-medium text-creme">Pilotage financier</p>
-            <p className="mt-1.5 text-[15px] leading-relaxed text-taupe">Chiffre d&apos;affaires, coûts directs et marge par contrat, client, site et activité. Les contrats sous votre marge minimale ressortent en premier.</p>
+        <TitreSection surtitre="Corps de métier" affirmation="Choisissez votre métier." precision="Le logiciel se prépare pour vous." />
+        <Apparition delai={60}>
+          <div role="radiogroup" aria-label="Métier" className="mt-10 flex flex-wrap gap-2">
+            {metiersLogiciel.map((x) => (
+              <button
+                key={x.cle}
+                role="radio"
+                aria-checked={choix === x.cle}
+                onClick={() => setChoix(x.cle)}
+                className={cx(
+                  "h-10 cursor-pointer rounded-full px-4 text-sm transition focus-visible:outline-2 focus-visible:outline-lagon",
+                  choix === x.cle ? "bg-creme text-nuit" : "border border-creme/10 text-taupe hover:text-creme",
+                )}
+              >
+                {x.nom}
+              </button>
+            ))}
           </div>
-          <Fragment className="space-y-1.5">
-            <p className="flex justify-between"><span className="text-creme">Contrat · Résidence Les Tilleuls</span><span>marge 34 %</span></p>
-            <p className="flex justify-between"><span className="text-creme">Contrat · Cabinet Delmas</span><span>marge 29 %</span></p>
-            <p className="flex justify-between"><span className="text-creme">Contrat · Garage du Lot</span><span className="text-or">marge 12 % · sous le seuil</span></p>
+        </Apparition>
+        <Apparition delai={120} className="mt-8 grid gap-4 md:grid-cols-[1fr_1.1fr]">
+          <div className="rounded-2xl border border-creme/[0.08] bg-nuit-2 p-6">
+            <p className="text-xl font-medium tracking-[-0.02em] text-creme">{m.nom}</p>
+            <p className="mt-1 text-sm text-taupe">{m.exemple}</p>
+            <ul className="mt-6 space-y-3 text-[15px] text-taupe">
+              {prepare.map((t) => (
+                <li key={t} className="flex gap-3"><Check className="mt-0.5 size-4 shrink-0 text-lagon" aria-hidden /> {t}</li>
+              ))}
+              <li className="flex gap-3"><Sparkles className="mt-0.5 size-4 shrink-0 text-lagon" aria-hidden /> Un assistant IA qui connaît votre métier. {m.assistant}</li>
+            </ul>
+          </div>
+          <Fragment className="p-5">
+            <p className="mb-3 font-sans text-[13px] text-creme">Catalogue préparé · extrait</p>
+            <table className="w-full">
+              <thead>
+                <tr className="text-left text-[11.5px] text-taupe-2">
+                  <th className="pb-2 font-normal">Prestation</th>
+                  <th className="pb-2 text-right font-normal">Prix HT</th>
+                  <th className="pb-2 text-right font-normal">TVA</th>
+                </tr>
+              </thead>
+              <tbody>
+                {m.prestations.map((p) => (
+                  <tr key={p.nom} className="border-t border-creme/[0.07]">
+                    <td className="py-2.5 pr-3 text-creme">{p.nom}</td>
+                    <td className="py-2.5 text-right whitespace-nowrap">{p.prix}</td>
+                    <td className={cx("py-2.5 pl-3 text-right whitespace-nowrap", p.tva !== "20 %" && "text-or")}>{p.tva}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-4 font-sans text-[12.5px] leading-relaxed">Prix indicatifs, modifiables. Vous pouvez changer de métier à tout moment dans les réglages.</p>
           </Fragment>
         </Apparition>
-        <p className="mt-6 text-[14px] text-taupe-2">Nettoyage et interventions est le premier module métier. Le socle (clients, sites, planning, interventions, documents, stocks, finances) est conçu pour accueillir d&apos;autres métiers de terrain.</p>
       </div>
     </section>
   );
