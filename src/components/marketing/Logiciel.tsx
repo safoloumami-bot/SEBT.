@@ -162,7 +162,7 @@ export function HeroLogiciel() {
 export function PromessesLogiciel() {
   const items = [
     ["13 modules", "activez ceux qu'il vous faut"],
-    ["Factures Factur-X", "PDF, envoi, relances, paiement"],
+    ["Facture électronique", "prête pour septembre 2027"],
     ["9 métiers préréglés", "catalogue, devis, assistant"],
     ["Application terrain", "pour vos équipes, même hors réseau"],
   ];
@@ -312,7 +312,8 @@ export function Assistant() {
               {[
                 "Réponses avec tableaux et graphiques, tirés de vos propres données",
                 "Actions proposées (créer, modifier, envoyer) toujours soumises à confirmation",
-                "Rédaction de relances, de devis et de comptes rendus",
+                "Devis express : décrivez le chantier en une phrase, le devis est prêt avec vos prix",
+                "Rédaction de relances et de comptes rendus",
                 "Lecture des factures fournisseurs : montants, TVA, échéance",
               ].map((t) => (
                 <li key={t} className="flex gap-3"><Check className="mt-0.5 size-4 shrink-0 text-lagon" aria-hidden /> {t}</li>
@@ -560,6 +561,87 @@ export function Terrain() {
                 </div>
               );
             })}
+          </div>
+        </Apparition>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Facture électronique ---------- */
+
+export function FactureElectronique() {
+  const etapes = [
+    ["Déposée", "2 nov. · 09:14", true],
+    ["Mise à disposition", "2 nov. · 09:15", true],
+    ["Approuvée", "4 nov. · 16:02", true],
+    ["Encaissée", "En attente du règlement", false],
+  ] as const;
+  return (
+    <section id="facture-electronique" className="relative scroll-mt-20 overflow-hidden border-t border-creme/[0.06]">
+      <div aria-hidden className="pointer-events-none absolute top-1/3 left-0 h-[520px] w-[620px] -translate-x-1/4 rounded-full bg-[radial-gradient(closest-side,rgba(226,201,159,0.10),transparent)] blur-2xl" />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 md:py-32 lg:grid-cols-[1fr_1fr]">
+        <div>
+          <TitreSection surtitre="Facture électronique" affirmation="L'obligation de 2027, déjà réglée." precision="Sans changer vos habitudes." />
+          <Apparition delai={80}>
+            <div className="mt-8 grid max-w-lg grid-cols-2 gap-3">
+              {[
+                ["1er sept. 2026", "Toutes les entreprises doivent pouvoir recevoir des factures électroniques."],
+                ["1er sept. 2027", "Les PME doivent aussi les émettre, via une plateforme agréée."],
+              ].map(([d, t]) => (
+                <div key={d} className="rounded-2xl border border-creme/[0.08] bg-nuit-2 p-4">
+                  <p className="font-mono text-[13px] text-or">{d}</p>
+                  <p className="mt-1.5 text-sm text-taupe">{t}</p>
+                </div>
+              ))}
+            </div>
+            <ul className="mt-8 space-y-3 text-[15px] text-taupe">
+              {[
+                "Vos factures partent au format Factur-X dès que vous les émettez",
+                "Le statut suit chaque facture : déposée, approuvée, encaissée",
+                "Les factures fournisseurs reçues sont lues sans ressaisie, fournisseur compris",
+                "Relances graduées et lien de paiement en ligne pour être payé plus vite",
+              ].map((t) => (
+                <li key={t} className="flex gap-3"><Check className="mt-0.5 size-4 shrink-0 text-lagon" aria-hidden /> {t}</li>
+              ))}
+            </ul>
+          </Apparition>
+        </div>
+        <Apparition delai={120} className="flex justify-center lg:justify-end">
+          <div className="w-full max-w-[440px] rounded-[26px] bg-black p-2 shadow-[0_50px_140px_-40px_rgba(0,0,0,0.95)] ring-1 ring-creme/10" aria-hidden>
+            <div className="rounded-[20px] bg-[linear-gradient(160deg,#1d1813_0%,#110e0b_60%)] p-6">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-[12px] text-taupe-2">Facture FA-2026-0042</p>
+                  <p className="mt-1 text-[15px] text-creme">Syndic Delmas</p>
+                </div>
+                <span className="rounded-md bg-[#7fd49b]/10 px-2 py-1 text-[11.5px] text-[#7fd49b]">Approuvée</span>
+              </div>
+              <p className="mt-5 text-[40px] leading-none font-light tracking-[-0.03em] text-creme tabular-nums">
+                1 440<span className="text-taupe-2">,00 €</span>
+              </p>
+              <p className="mt-2 text-[12px] text-taupe">TTC · échéance 2 déc. · Factur-X</p>
+              <ol className="mt-7 space-y-0">
+                {etapes.map(([l, d, fait], i) => (
+                  <li key={l} className="relative flex gap-4 pb-5 last:pb-0">
+                    {i < etapes.length - 1 ? (
+                      <span className={cx("absolute top-4 left-[7px] h-full w-px", fait && etapes[i + 1]![2] ? "bg-or/60" : "bg-creme/10")} />
+                    ) : null}
+                    <span className={cx("relative mt-1 grid size-[15px] shrink-0 place-items-center rounded-full", fait ? "bg-or" : "border border-creme/20 bg-nuit")}>
+                      {fait ? <Check className="size-2.5 text-[#1f1b16]" strokeWidth={3} /> : null}
+                    </span>
+                    <div>
+                      <p className={cx("text-[14px]", fait ? "text-creme" : "text-taupe")}>{l}</p>
+                      <p className="font-mono text-[11.5px] text-taupe-2">{d}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-6 flex items-center justify-between rounded-2xl bg-creme/[0.05] px-4 py-3 text-[12.5px]">
+                <span className="text-taupe">Relance courtoise si impayée</span>
+                <span className="font-mono text-or">J+7</span>
+              </div>
+            </div>
           </div>
         </Apparition>
       </div>
@@ -837,7 +919,8 @@ export function SitesWeb() {
 
 const questions = [
   ["Puis-je n'utiliser que certains modules ?", "Oui. Vous activez les modules dont vous avez besoin : deux avec l'offre gratuite, six avec Pro, tous avec Business. Vous pouvez en changer à tout moment."],
-  ["Mes factures sont-elles au bon format ?", "Les factures sont produites en PDF au format Factur-X, avec une numérotation continue. Elles s'envoient par email, se relancent automatiquement et se règlent en ligne."],
+  ["Suis-je prêt pour la facture électronique ?", "Oui. Vos factures sont produites au format Factur-X et transmises à votre plateforme agréée dès leur émission, avec leur statut suivi jusqu'à l'encaissement. Les factures de vos fournisseurs sont lues sans ressaisie. Les PME devront émettre leurs factures électroniques à partir du 1er septembre 2027."],
+  ["Comment se passent les relances ?", "Automatiquement, aux paliers que vous choisissez : un rappel courtois, une relance ferme, puis une dernière relance avant recouvrement, avec chaque fois le lien de paiement en ligne. Vous êtes prévenu quand la dernière part."],
   ["Mes données sont-elles protégées ?", "Chaque entreprise est isolée jusque dans la base de données. Connexion avec double authentification, rôles et permissions, journal d'audit et export complet de vos données."],
   ["Le logiciel fonctionne-t-il sans connexion ?", "En partie : les écrans déjà consultés restent lisibles et vos créations sont envoyées au retour de la connexion. L'application terrain garde la tournée du jour sans réseau."],
   ["Comment fonctionne l'assistant IA ?", "Ctrl + J l'ouvre depuis n'importe quel écran. Une question consomme 1 crédit, la lecture d'un document 3 crédits, sur le quota mensuel de votre offre. Il n'exécute aucune action sans votre confirmation."],

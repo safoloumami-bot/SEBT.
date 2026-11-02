@@ -21,8 +21,8 @@ export interface ModuleLogiciel {
 
 export const modules: ModuleLogiciel[] = [
   { cle: "crm", nom: "Contacts & CRM", description: "Entreprises, contacts, prospects et pipeline de ventes.", categorie: "relation" },
-  { cle: "sales", nom: "Ventes & facturation", description: "Catalogue, devis, commandes, factures, avoirs et relances.", categorie: "finance" },
-  { cle: "purchases", nom: "Achats & dépenses", description: "Fournisseurs, bons de commande, factures fournisseurs et notes de frais.", categorie: "finance" },
+  { cle: "sales", nom: "Ventes & facturation", description: "Catalogue, devis, factures électroniques, avoirs et relances graduées.", categorie: "finance" },
+  { cle: "purchases", nom: "Achats & dépenses", description: "Fournisseurs, bons de commande, factures reçues lues sans ressaisie, notes de frais.", categorie: "finance" },
   { cle: "inventory", nom: "Stocks & inventaire", description: "Articles, entrepôts, mouvements, alertes et valorisation.", categorie: "operations" },
   { cle: "projects", nom: "Projets & tâches", description: "Projets, tâches, Kanban, Gantt et suivi du temps.", categorie: "operations" },
   { cle: "cleaning", nom: "Nettoyage & interventions", description: "Sites clients, contrats d'entretien, planning des agents, pointage, signatures et contrôles qualité.", categorie: "operations" },
