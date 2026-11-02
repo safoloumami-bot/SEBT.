@@ -1,8 +1,11 @@
 # sebt
 
-Plateforme SaaS de **création et d'hébergement** de sites et d'applications : créateur de site IA, hébergement web, WordPress et conteneurs, noms de domaine, emails professionnels, serveurs VPS et agent IA d'administration.
+Site public de **sebt** et espace client des sites web.
 
-> **État : V0, maquette fonctionnelle.** La landing et l'espace client sont complets et cliquables. Les données sont **simulées dans le navigateur** (localStorage) : aucun serveur n'est créé et aucun domaine n'est acheté. Chaque action simulée correspond à une future route d'API, décrite dans [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+- **Offre principale : le logiciel de gestion sebt** (dépôt `safoloumami-bot/Quercy-propret-`) pour TPE, PME et indépendants : 13 modules (CRM, ventes et facturation Factur-X, achats, stocks, projets, nettoyage et interventions, agenda, support, RH, trésorerie, documents, automatisations, intégrations), assistant IA, application terrain, application de bureau. Tarifs par utilisateur : Gratuit, Pro, Business, Entreprise. L'accueil (`/`) et la page `/tarifs` le présentent ; les boutons d'essai et de connexion mènent à l'application, dont l'adresse se règle dans `src/config/marque.ts` (`urlLogiciel`).
+- **Offre complémentaire : les sites web** (`/sites`, `/sites/tarifs`) : créateur de site IA, hébergement, WordPress et conteneurs, noms de domaine, emails professionnels, serveurs VPS et agent IA d'administration, avec l'espace client `/app`.
+
+> **État : V0, maquette fonctionnelle.** Les pages « Sites web » et l'espace client `/app` sont complets et cliquables, avec des données **simulées dans le navigateur** (localStorage) : aucun serveur n'est créé et aucun domaine n'est acheté. Chaque action simulée correspond à une future route d'API, décrite dans [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Lancer le projet
 
@@ -61,8 +64,9 @@ STATIC_EXPORT=1 pnpm build
 
 | Quoi | Où |
 | --- | --- |
-| Nom, slogan, domaine | `src/config/marque.ts` |
-| Offres, prix, comparatif, extensions de domaine | `src/config/offres.ts` |
+| Nom, slogan, domaine, adresse de l'application de gestion | `src/config/marque.ts` |
+| Modules et offres du logiciel de gestion (alignés sur le dépôt Quercy) | `src/config/logiciel.ts` |
+| Offres des sites web, prix, comparatif, extensions de domaine | `src/config/offres.ts` |
 | Couleurs et typographie | `src/app/globals.css` (bloc `@theme`) : famille « nuit » pour le site public (mode sombre chaud), jetons historiques pour l'espace client (« lagon » = accent sable #C9A97C) |
 | Logo et favicons | `public/marque/`, `public/favicon.svg`, `public/favicon.ico`, `public/apple-touch-icon.png` |
 | Modèles du créateur IA (familles) | `src/lib/generateur.ts` |

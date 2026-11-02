@@ -7,7 +7,7 @@ export function CadreAuth({ titre, sousTitre, children }: { titre: string; sousT
   return (
     <div className="grid min-h-screen lg:grid-cols-[1fr_1.05fr]">
       <div className="flex flex-col px-6 py-8 sm:px-12">
-        <Link href="/"><Logo /></Link>
+        <Link href="/sites"><Logo /></Link>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
           <h1 className="titre text-3xl">{titre}</h1>
           <p className="mt-2 text-[15px] text-gris">{sousTitre}</p>

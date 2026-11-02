@@ -1,0 +1,736 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
+import {
+  ArrowRight, Bell, Building2, CalendarDays, Camera, Check, CircleAlert, Code, Download, FileText, FolderKanban,
+  Fingerprint, History, KeyRound, Landmark, LayoutDashboard, LifeBuoy, Lock, Minus, Monitor, Package, Plug, Plus,
+  QrCode, Receipt, Search, ShieldCheck, ShoppingCart, Smartphone, Sparkles, SprayCan, UserRound, Users, WifiOff, Workflow,
+} from "lucide-react";
+import { LienBouton, cx } from "@/components/ui";
+import { marque, liensLogiciel } from "@/config/marque";
+import { categories, comparatifLogiciel, joursEssai, modules, offresLogiciel, prixParMois, type CategorieModule } from "@/config/logiciel";
+import { Apparition } from "./Apparition";
+import { Fragment, TitreSection } from "./Sections";
+
+// Les écrans présentés ici sont des illustrations du logiciel, avec des données fictives.
+
+const icones: Record<string, typeof Users> = {
+  crm: Users, sales: Receipt, purchases: ShoppingCart, inventory: Package, projects: FolderKanban, cleaning: SprayCan,
+  calendar: CalendarDays, support: LifeBuoy, hr: UserRound, treasury: Landmark, documents: FileText, automations: Workflow, integrations: Plug,
+};
+
+const euros = (n: number) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: n % 1 ? 2 : 0 });
+
+/* ---------- Premier écran ---------- */
+
+function Statut({ ton, children }: { ton: "ok" | "attente" | "retard"; children: ReactNode }) {
+  const c = { ok: "bg-[#e3efe6] text-[#2d6a3e]", attente: "bg-[#f3ead8] text-[#7a5a1c]", retard: "bg-[#f6e0db] text-[#a3361f]" }[ton];
+  return <span className={cx("rounded-full px-2 py-0.5 text-[11px] font-medium", c)}>{children}</span>;
+}
+
+/** Aperçu de l'application de gestion (illustration, données fictives). */
+function ApercuApplication() {
+  const menu = [
+    [LayoutDashboard, "Tableau de bord", true], [Users, "Contacts & CRM"], [Receipt, "Ventes"], [SprayCan, "Interventions"],
+    [FolderKanban, "Projets"], [Package, "Stocks"], [Landmark, "Trésorerie"], [UserRound, "Équipe"],
+  ] as const;
+  const barres = [42, 55, 48, 62, 58, 71, 66, 80, 74, 88, 83, 95];
+  return (
+    <div className="overflow-hidden rounded-2xl border border-creme/10 bg-[#fbf8f2] text-[#1f1b16] shadow-[0_50px_140px_-30px_rgba(0,0,0,0.9)]" aria-hidden>
+      <div className="flex">
+        <aside className="hidden w-[210px] shrink-0 border-r border-[#e7decf] bg-[#f5efe4] p-4 md:block">
+          <div className="flex items-center gap-2 px-2 pb-5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/marque/sebt-logo-clair.svg" alt="" className="h-5 w-auto" />
+          </div>
+          <div className="space-y-0.5">
+            {menu.map(([I, l, actif]) => (
+              <div key={l} className={cx("flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px]", actif ? "bg-white font-medium shadow-sm" : "text-[#6b6257]")}>
+                <I className="size-4" /> {l}
+              </div>
+            ))}
+          </div>
+        </aside>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-3 border-b border-[#e7decf] px-5 py-3">
+            <div className="flex min-w-0 items-center gap-2 rounded-lg bg-white px-3 py-1.5 text-[12px] text-[#8a8175] ring-1 ring-[#e7decf]">
+              <Search className="size-3.5" /> <span className="truncate">Rechercher un client, une facture…</span>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <span className="hidden items-center gap-1.5 rounded-lg bg-[#1f1b16] px-2.5 py-1.5 text-[11.5px] text-[#f5efe4] sm:flex">
+                <Sparkles className="size-3.5 text-[#c9a97c]" /> Assistant <span className="opacity-60">Ctrl J</span>
+              </span>
+              <Bell className="size-4 text-[#6b6257]" />
+              <span className="grid size-7 place-items-center rounded-full bg-[#c9a97c] text-[11px] font-semibold">CM</span>
+            </div>
+          </div>
+          <div className="space-y-4 p-5">
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {[
+                ["Chiffre d'affaires du mois", "48 260 €", "+12 % vs septembre"],
+                ["Reste à encaisser", "9 840 €", "3 factures en retard"],
+                ["Interventions aujourd'hui", "27", "24 agents sur site"],
+                ["Devis en attente", "6", "21 400 € potentiels"],
+              ].map(([t, v, s]) => (
+                <div key={t} className="rounded-xl bg-white p-3.5 ring-1 ring-[#e7decf]">
+                  <p className="text-[11px] text-[#6b6257]">{t}</p>
+                  <p className="mt-1 text-[20px] font-semibold tracking-tight">{v}</p>
+                  <p className="mt-0.5 text-[11px] text-[#82623a]">{s}</p>
+                </div>
+              ))}
+            </div>
+            <div className="grid gap-3 lg:grid-cols-[1.3fr_1fr]">
+              <div className="rounded-xl bg-white p-4 ring-1 ring-[#e7decf]">
+                <div className="flex items-center justify-between text-[12px]">
+                  <span className="font-medium">Chiffre d&apos;affaires sur 12 mois</span>
+                  <span className="text-[#6b6257]">2026</span>
+                </div>
+                <div className="mt-4 flex h-[120px] items-end gap-1.5">
+                  {barres.map((h, i) => (
+                    <div key={i} className="flex-1 rounded-t-[3px]" style={{ height: `${h}%`, background: i === barres.length - 1 ? "#c9a97c" : "#e7dccb" }} />
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-xl bg-white p-4 ring-1 ring-[#e7decf]">
+                <p className="text-[12px] font-medium">Dernières factures</p>
+                <div className="mt-2 divide-y divide-[#efe8dc] text-[12px]">
+                  {[
+                    ["FA-2026-0142", "Résidence Les Tilleuls", "1 280 €", <Statut key="a" ton="ok">Payée</Statut>],
+                    ["FA-2026-0141", "Cabinet Delmas", "640 €", <Statut key="b" ton="attente">Envoyée</Statut>],
+                    ["FA-2026-0139", "Garage du Lot", "2 150 €", <Statut key="c" ton="retard">En retard</Statut>],
+                    ["FA-2026-0138", "Boulangerie Martin", "395 €", <Statut key="d" ton="ok">Payée</Statut>],
+                  ].map(([n, c, m, s]) => (
+                    <div key={n as string} className="flex items-center justify-between gap-2 py-2">
+                      <span className="min-w-0">
+                        <span className="block truncate font-medium">{c}</span>
+                        <span className="text-[11px] text-[#8a8175]">{n}</span>
+                      </span>
+                      <span className="flex shrink-0 items-center gap-2">{m}{s}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function HeroLogiciel() {
+  return (
+    <section className="relative overflow-hidden">
+      <div aria-hidden className="grille-fine pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute top-[420px] left-1/2 h-[620px] w-[1100px] animate-halo rounded-full bg-[radial-gradient(closest-side,rgba(201,169,124,0.22),transparent)] blur-2xl" />
+      <div className="relative mx-auto max-w-6xl px-6 pt-16 pb-24 md:pt-24">
+        <Link
+          href="/#terrain"
+          className="group inline-flex items-center gap-2 rounded-full border border-creme/10 bg-creme/[0.04] py-1.5 pr-3 pl-1.5 text-[13px] text-taupe transition hover:border-creme/20 hover:text-creme"
+        >
+          <span className="rounded-full bg-lagon/15 px-2 py-0.5 text-[12px] font-medium text-or">Nouveau</span>
+          L&apos;application terrain, avec pointage par QR code
+          <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
+        </Link>
+        <h1 className="titre-pub mt-7 max-w-4xl text-[2.6rem] leading-[1.02] text-creme sm:text-6xl md:text-[4.5rem]">
+          Toute votre entreprise.
+          <span className="block text-taupe">Un seul logiciel.</span>
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-taupe">
+          Clients, devis, factures, plannings, interventions, stocks et trésorerie : {marque.nom} réunit tout ce qui fait tourner une TPE ou une PME, et vous
+          n&apos;activez que les modules dont vous avez besoin.
+        </p>
+        <div className="mt-9 flex flex-wrap items-center gap-3">
+          <LienBouton href={liensLogiciel.essai} variante="lagon" taille="xl">
+            Essayer gratuitement <ArrowRight className="size-4" />
+          </LienBouton>
+          <LienBouton href="/tarifs" variante="nuit" taille="xl">
+            Voir les tarifs
+          </LienBouton>
+        </div>
+        <p className="mt-4 font-mono text-[12.5px] text-taupe-2">Offre gratuite pour toujours · Business offert {joursEssai} jours, sans carte bancaire</p>
+
+        <div className="relative mt-16">
+          <ApercuApplication />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function PromessesLogiciel() {
+  const items = [
+    ["13 modules", "activez ceux qu'il vous faut"],
+    ["Factures Factur-X", "PDF, envoi, relances, paiement"],
+    ["Navigateur et bureau", "Windows, macOS, Linux"],
+    ["Application terrain", "pour vos équipes, même hors réseau"],
+  ];
+  return (
+    <section aria-label="L'essentiel" className="border-y border-creme/[0.06]">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 md:grid-cols-4">
+        {items.map(([a, b], i) => (
+          <div key={a} className={cx("px-6 py-7", i > 0 && "md:border-l md:border-creme/[0.06]", i % 2 === 1 && "border-l border-creme/[0.06] md:border-l")}>
+            <p className="text-[15px] font-medium text-creme">{a}</p>
+            <p className="mt-0.5 font-mono text-[12.5px] text-taupe-2">{b}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Modules ---------- */
+
+function Carte({ icone: Icone, titre, texte, children, className, delai = 0 }: { icone: typeof Users; titre: string; texte: string; children: ReactNode; className?: string; delai?: number }) {
+  return (
+    <Apparition delai={delai} className={cx("flex flex-col justify-between gap-6 rounded-2xl border border-creme/[0.08] bg-nuit-2 p-6 transition-colors hover:border-creme/15", className)}>
+      <div>
+        <Icone className="size-5 text-lagon" aria-hidden />
+        <h3 className="mt-4 text-lg font-medium tracking-[-0.01em] text-creme">{titre}</h3>
+        <p className="mt-1.5 max-w-md text-[15px] leading-relaxed text-taupe">{texte}</p>
+      </div>
+      {children}
+    </Apparition>
+  );
+}
+
+const ok = <Check className="inline size-3.5 text-lagon" aria-hidden />;
+
+export function Modules() {
+  const [filtre, setFiltre] = useState<CategorieModule | "tous">("tous");
+  const visibles = modules.filter((m) => filtre === "tous" || m.categorie === filtre);
+  return (
+    <section id="modules" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24 md:py-32">
+      <TitreSection surtitre="Les modules" affirmation="Tout ce qu'il faut pour gérer." precision="Rien de ce qui ne vous sert pas." />
+
+      <div className="mt-14 grid gap-4 md:grid-cols-6">
+        <Carte className="md:col-span-4" icone={Receipt} titre="Devis et factures" texte="Du devis accepté en ligne à la facture Factur-X envoyée par email, avec relances automatiques et paiement en ligne.">
+          <Fragment className="grid gap-2 font-sans text-[13.5px] sm:grid-cols-[1fr_auto] sm:items-center">
+            <div>
+              <p className="text-creme">Devis DE-2026-0087 · Résidence Les Tilleuls</p>
+              <p className="mt-0.5">Entretien des parties communes · 12 mois</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-creme">1 280,00 € HT</span>
+              <span className="rounded-full bg-lagon/15 px-2 py-0.5 text-[11.5px] text-or">Accepté en ligne</span>
+            </div>
+          </Fragment>
+        </Carte>
+        <Carte delai={80} className="md:col-span-2" icone={Users} titre="CRM" texte="Contacts, entreprises et pipeline de ventes.">
+          <Fragment className="grid grid-cols-3 gap-2 text-[11.5px]">
+            {[["Prospect", 4], ["Devis", 3], ["Gagné", 2]].map(([c, n]) => (
+              <div key={c as string}>
+                <p className="mb-1.5">{c}</p>
+                {Array.from({ length: n as number }).map((_, i) => (
+                  <div key={i} className="mb-1 h-4 rounded bg-creme/[0.07]" />
+                ))}
+              </div>
+            ))}
+          </Fragment>
+        </Carte>
+        <Carte className="md:col-span-2" icone={SprayCan} titre="Interventions et planning" texte="Contrats, planning des agents, pointage et contrôles qualité.">
+          <Fragment>
+            <p className="text-creme">Lundi · 27 passages</p>
+            <p>{ok} 07:30 Résidence Les Tilleuls</p>
+            <p>{ok} 09:00 Cabinet Delmas</p>
+            <p className="text-or">● 11:15 Garage du Lot</p>
+          </Fragment>
+        </Carte>
+        <Carte delai={80} className="md:col-span-2" icone={Package} titre="Stocks" texte="Articles, entrepôts, mouvements et alertes.">
+          <Fragment className="space-y-1.5">
+            <p className="flex justify-between"><span className="text-creme">Microfibres</span><span>412</span></p>
+            <p className="flex justify-between"><span className="text-creme">Détergent 5 L</span><span className="text-or">8 · à commander</span></p>
+            <p className="flex justify-between"><span className="text-creme">Sacs 100 L</span><span>1 250</span></p>
+          </Fragment>
+        </Carte>
+        <Carte delai={160} className="md:col-span-2" icone={Landmark} titre="Trésorerie" texte="Encaissements, rapprochement bancaire et export FEC.">
+          <Fragment>
+            <p className="flex justify-between"><span>Solde</span><span className="text-creme">32 480 €</span></p>
+            <p className="flex justify-between"><span>À encaisser</span><span className="text-creme">9 840 €</span></p>
+            <p className="flex justify-between"><span>Prévision à 30 j</span><span className="text-or">+6 120 €</span></p>
+          </Fragment>
+        </Carte>
+      </div>
+
+      <Apparition className="mt-16">
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <h3 className="text-2xl font-medium tracking-[-0.02em] text-creme">Les 13 modules</h3>
+            <p className="mt-2 text-taupe">Activez-en deux gratuitement, six avec Pro, tous avec Business.</p>
+          </div>
+          <div role="group" aria-label="Filtrer par catégorie" className="flex flex-wrap gap-1.5">
+            {(["tous", ...Object.keys(categories)] as const).map((c) => (
+              <button
+                key={c}
+                onClick={() => setFiltre(c as CategorieModule | "tous")}
+                aria-pressed={filtre === c}
+                className={cx(
+                  "h-9 cursor-pointer rounded-full px-3.5 text-[13px] transition focus-visible:outline-2 focus-visible:outline-lagon",
+                  filtre === c ? "bg-creme text-nuit" : "border border-creme/10 text-taupe hover:text-creme",
+                )}
+              >
+                {c === "tous" ? "Tous" : categories[c as CategorieModule]}
+              </button>
+            ))}
+          </div>
+        </div>
+        <ul className="mt-8 grid overflow-hidden rounded-2xl border border-creme/[0.08] sm:grid-cols-2 lg:grid-cols-3">
+          {visibles.map((m) => {
+            const I = icones[m.cle] ?? Plug;
+            return (
+              <li key={m.cle} className="flex gap-4 p-5 outline outline-1 outline-creme/[0.08]">
+                <I className="mt-0.5 size-5 shrink-0 text-lagon" aria-hidden />
+                <div>
+                  <p className="font-medium text-creme">{m.nom}</p>
+                  <p className="mt-1 text-[14px] leading-relaxed text-taupe">{m.description}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-4 text-[14px] text-taupe-2">Dans tous les modules : tableau, Kanban, calendrier, Gantt, champs personnalisés, vues enregistrées, import et export, historique, commentaires, fichiers et recherche.</p>
+      </Apparition>
+    </section>
+  );
+}
+
+/* ---------- Assistant IA ---------- */
+
+export function Assistant() {
+  return (
+    <section id="assistant" className="relative scroll-mt-20 overflow-hidden border-t border-creme/[0.06]">
+      <div aria-hidden className="pointer-events-none absolute top-1/2 right-0 h-[600px] w-[700px] -translate-y-1/2 translate-x-1/4 rounded-full bg-[radial-gradient(closest-side,rgba(201,169,124,0.12),transparent)] blur-2xl" />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 md:py-32 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <TitreSection surtitre="Assistant IA" affirmation="Posez une question à vos chiffres." precision="Il répond, et n'agit qu'avec votre accord." />
+          <Apparition delai={80}>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-taupe">
+              Depuis n&apos;importe quel écran, Ctrl + J ouvre l&apos;assistant. Il interroge vos données, rédige, résume et lit vos factures fournisseurs.
+            </p>
+            <ul className="mt-8 space-y-3 text-[15px] text-taupe">
+              {[
+                "Réponses avec tableaux et graphiques, tirés de vos propres données",
+                "Actions proposées (créer, modifier, envoyer) toujours soumises à confirmation",
+                "Rédaction de relances, de devis et de comptes rendus",
+                "Lecture des factures fournisseurs : montants, TVA, échéance",
+              ].map((t) => (
+                <li key={t} className="flex gap-3"><Check className="mt-0.5 size-4 shrink-0 text-lagon" aria-hidden /> {t}</li>
+              ))}
+            </ul>
+          </Apparition>
+        </div>
+        <Apparition delai={120} className="rounded-2xl border border-creme/10 bg-nuit-2 p-5 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.8)]">
+          <div className="mb-4 flex items-center justify-between border-b border-creme/[0.08] pb-3">
+            <span className="flex items-center gap-2 text-sm font-medium text-creme"><Sparkles className="size-4 text-lagon" aria-hidden /> Assistant {marque.nom}</span>
+            <span className="font-mono text-[12px] text-taupe-2">Ctrl J</span>
+          </div>
+          <div className="space-y-3 text-[14.5px] leading-relaxed">
+            <div className="flex justify-end">
+              <p className="max-w-[85%] rounded-2xl bg-lagon px-4 py-2.5 text-nuit">Quels clients ont des factures en retard ?</p>
+            </div>
+            <div className="max-w-[92%] rounded-2xl bg-creme/[0.06] px-4 py-3 text-creme/90">
+              Trois clients, pour 9 840 € au total :
+              <table className="mt-3 w-full font-mono text-[12.5px]">
+                <tbody>
+                  {[["Garage du Lot", "2 150 €", "32 j"], ["SCI Les Allées", "4 870 €", "18 j"], ["Hôtel du Parc", "2 820 €", "9 j"]].map(([c, m, r]) => (
+                    <tr key={c} className="border-t border-creme/[0.08]">
+                      <td className="py-1.5 text-creme">{c}</td>
+                      <td className="py-1.5 text-right">{m}</td>
+                      <td className="py-1.5 text-right text-or">{r}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="flex justify-end">
+              <p className="max-w-[85%] rounded-2xl bg-lagon px-4 py-2.5 text-nuit">Prépare une relance pour chacun.</p>
+            </div>
+            <div className="max-w-[92%] rounded-2xl bg-creme/[0.06] px-4 py-3 text-creme/90">
+              Trois relances sont prêtes, avec la facture en pièce jointe. Je les envoie ?
+              <div className="mt-3 flex gap-2" aria-hidden>
+                <span className="rounded-full bg-lagon px-3 py-1 text-xs font-medium text-nuit">Envoyer les 3</span>
+                <span className="rounded-full border border-creme/20 px-3 py-1 text-xs">Relire d&apos;abord</span>
+              </div>
+            </div>
+          </div>
+        </Apparition>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Application terrain ---------- */
+
+export function Terrain() {
+  return (
+    <section id="terrain" className="scroll-mt-20 border-t border-creme/[0.06]">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 md:py-32 lg:grid-cols-[1fr_1fr]">
+        <Apparition className="order-2 flex justify-center lg:order-1">
+          <div className="w-[300px] rounded-[2.6rem] border border-creme/12 bg-nuit-3 p-3 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.85)]" aria-hidden>
+            <div className="overflow-hidden rounded-[2rem] bg-[#fbf8f2] text-[#1f1b16]">
+              <div className="bg-[#1f1b16] px-5 pt-8 pb-6 text-[#f5efe4]">
+                <p className="text-[12px] opacity-70">Bonjour Sophie</p>
+                <p className="mt-1 text-[22px] font-semibold tracking-tight">5 passages aujourd&apos;hui</p>
+                <p className="mt-1 text-[12px] text-[#e2c99f]">Prochain : 09:00 · Cabinet Delmas</p>
+              </div>
+              <div className="space-y-2 p-4">
+                {[
+                  ["07:30", "Résidence Les Tilleuls", "Terminé", true],
+                  ["09:00", "Cabinet Delmas", "À venir", false],
+                  ["11:15", "Garage du Lot", "À venir", false],
+                ].map(([h, l, s, fait]) => (
+                  <div key={l as string} className="flex items-center gap-3 rounded-xl bg-white p-3 ring-1 ring-[#e7decf]">
+                    <span className="font-mono text-[12px] text-[#6b6257]">{h}</span>
+                    <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{l}</span>
+                    <span className={cx("text-[11px]", fait ? "text-[#2d6a3e]" : "text-[#82623a]")}>{s}</span>
+                  </div>
+                ))}
+                <div className="grid grid-cols-3 gap-2 pt-2 text-center text-[11px]">
+                  {[[QrCode, "Pointer"], [Camera, "Photo"], [CircleAlert, "Anomalie"]].map(([I, l]) => {
+                    const Icone = I as typeof QrCode;
+                    return (
+                      <div key={l as string}>
+                        <span className="mx-auto grid size-12 place-items-center rounded-full bg-[#1f1b16] text-[#e2c99f]"><Icone className="size-5" /></span>
+                        <p className="mt-1.5">{l as string}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </Apparition>
+        <div className="order-1 lg:order-2">
+          <TitreSection surtitre="Application terrain" affirmation="Vos équipes sur le terrain, enfin reliées au bureau." />
+          <Apparition delai={80}>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-taupe">
+              Chaque agent a sa tournée sur son téléphone. Ce qu&apos;il fait sur place arrive directement dans le logiciel.
+            </p>
+            <div className="mt-8 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+              {[
+                [QrCode, "Pointage", "Arrivée et départ par QR code, sur chaque site"],
+                [Camera, "Preuves", "Photos, signatures et anomalies, rattachées au passage"],
+                [CalendarDays, "Absences", "Congés demandés depuis le téléphone, remplaçant proposé"],
+                [WifiOff, "Hors réseau", "La tournée reste consultable, les saisies partent au retour du réseau"],
+                [Bell, "Alertes", "Retard d'arrivée, départ oublié, rappel de la veille"],
+                [Smartphone, "S'installe comme une appli", "Sans passer par un magasin d'applications"],
+              ].map(([I, t, d]) => {
+                const Icone = I as typeof QrCode;
+                return (
+                  <div key={t as string} className="flex gap-3">
+                    <Icone className="mt-0.5 size-5 shrink-0 text-lagon" aria-hidden />
+                    <div>
+                      <p className="font-medium text-creme">{t as string}</p>
+                      <p className="mt-0.5 text-sm text-taupe">{d as string}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </Apparition>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Exemple métier : propreté ---------- */
+
+export function Metier() {
+  const etapes = [
+    ["Chiffrage", "Heures, déplacements, produits et marge : le prix conseillé se calcule en direct."],
+    ["Devis", "Créé depuis le chiffrage, envoyé et accepté en ligne."],
+    ["Contrat", "Ponctuel ou à l'année, reconduction et révision des prix gérées."],
+    ["Planning", "Les passages se planifient seuls, l'agent les retrouve sur son téléphone."],
+    ["Facture du mois", "Une facture par client, passages manqués déduits, jamais facturés deux fois."],
+  ];
+  return (
+    <section className="border-t border-creme/[0.06]">
+      <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+        <TitreSection surtitre="Exemple : entreprises de propreté" affirmation="Du chiffrage à la facture, sans rien ressaisir." precision="Pensé pour les métiers de terrain." />
+        <ol className="mt-14 grid gap-8 md:grid-cols-5">
+          {etapes.map(([t, d], i) => (
+            <Apparition as="li" key={t} delai={i * 70} className="relative">
+              <span className="grid size-11 place-items-center rounded-full border-2 border-lagon font-medium text-or">{i + 1}</span>
+              {i < etapes.length - 1 && <span aria-hidden className="absolute top-[22px] right-2 left-16 hidden border-t border-creme/10 md:block" />}
+              <h3 className="mt-5 font-medium text-creme">{t}</h3>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-taupe">{d}</p>
+            </Apparition>
+          ))}
+        </ol>
+        <Apparition delai={120} className="mt-12 grid gap-4 rounded-2xl border border-creme/[0.08] bg-nuit-2 p-6 md:grid-cols-[1fr_1.4fr] md:items-center">
+          <div>
+            <p className="font-medium text-creme">Pilotage financier</p>
+            <p className="mt-1.5 text-[15px] leading-relaxed text-taupe">Chiffre d&apos;affaires, coûts directs et marge par contrat, client, site et activité. Les contrats sous votre marge minimale ressortent en premier.</p>
+          </div>
+          <Fragment className="space-y-1.5">
+            <p className="flex justify-between"><span className="text-creme">Contrat · Résidence Les Tilleuls</span><span>marge 34 %</span></p>
+            <p className="flex justify-between"><span className="text-creme">Contrat · Cabinet Delmas</span><span>marge 29 %</span></p>
+            <p className="flex justify-between"><span className="text-creme">Contrat · Garage du Lot</span><span className="text-or">marge 12 % · sous le seuil</span></p>
+          </Fragment>
+        </Apparition>
+        <p className="mt-6 text-[14px] text-taupe-2">Nettoyage et interventions est le premier module métier. Le socle (clients, sites, planning, interventions, documents, stocks, finances) est conçu pour accueillir d&apos;autres métiers de terrain.</p>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Partout, et sécurité ---------- */
+
+export function Partout() {
+  const items = [
+    [Monitor, "Navigateur", "Optimisé pour ordinateur, rien à installer."],
+    [Download, "Application de bureau", "Windows, macOS et Linux, notifications et mises à jour automatiques."],
+    [WifiOff, "Hors ligne partiel", "Les écrans déjà consultés restent lisibles, les créations partent au retour de la connexion."],
+    [Code, "API publique", "API REST documentée (OpenAPI) avec clés en lecture ou en écriture."],
+    [Workflow, "Webhooks", "Signés, avec nouvelles tentatives et historique des livraisons."],
+    [CalendarDays, "Agenda synchronisé", "Abonnement Google Agenda, Outlook ou Apple Calendrier."],
+  ] as const;
+  return (
+    <section id="partout" className="scroll-mt-20 border-t border-creme/[0.06]">
+      <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+        <TitreSection surtitre="Partout" affirmation="Au bureau, en déplacement, sans réseau." precision="Et relié à vos autres outils." />
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-creme/[0.08] bg-creme/[0.08] sm:grid-cols-2 lg:grid-cols-3">
+          {items.map(([I, t, d], i) => (
+            <Apparition key={t} delai={(i % 3) * 60} className="bg-nuit p-6">
+              <I className="size-5 text-lagon" aria-hidden />
+              <h3 className="mt-4 font-medium text-creme">{t}</h3>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-taupe">{d}</p>
+            </Apparition>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Securite() {
+  const items = [
+    [Lock, "Données isolées", "Chaque entreprise est cloisonnée jusque dans la base de données, et c'est testé."],
+    [Fingerprint, "Connexion protégée", "Mot de passe, lien magique, Google, Microsoft et double authentification."],
+    [KeyRound, "Rôles et permissions", "Propriétaire, manager, membre, comptable externe, lecteur : chacun voit ce qui le concerne."],
+    [History, "Journal d'audit", "Qui a fait quoi, et quand. Rien ne disparaît sans trace."],
+    [ShieldCheck, "RGPD", "Export complet de vos données à tout moment."],
+    [Building2, "Plusieurs entreprises", "Un seul compte pour gérer plusieurs espaces, avec invitations et équipes."],
+  ] as const;
+  return (
+    <section id="securite" className="scroll-mt-20 border-t border-creme/[0.06]">
+      <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+        <TitreSection surtitre="Sécurité" affirmation="Vos données restent les vôtres." />
+        <div className="mt-14 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map(([I, t, d], i) => (
+            <Apparition key={t} delai={(i % 3) * 60} className="border-t border-creme/[0.08] pt-6">
+              <I className="size-5 text-lagon" aria-hidden />
+              <h3 className="mt-4 font-medium text-creme">{t}</h3>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-taupe">{d}</p>
+            </Apparition>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Tarifs ---------- */
+
+export function TarifsLogiciel({ titre = true, comparatif = false }: { titre?: boolean; comparatif?: boolean }) {
+  const [annuel, setAnnuel] = useState(false);
+  return (
+    <section id="tarifs" className={cx("scroll-mt-20", titre && "border-t border-creme/[0.06]")}>
+      <div className={cx("mx-auto max-w-6xl px-6", titre ? "py-24 md:py-32" : "pb-24")}>
+        {titre && <TitreSection centre surtitre="Tarifs" affirmation="Un prix par utilisateur." precision="Gratuit pour démarrer." />}
+        <div className="mt-10 flex items-center justify-center gap-3 text-sm">
+          <button onClick={() => setAnnuel(false)} className={cx("cursor-pointer py-2", !annuel ? "text-creme" : "text-taupe")}>Mensuel</button>
+          <button
+            role="switch"
+            aria-checked={annuel}
+            aria-label="Paiement annuel"
+            onClick={() => setAnnuel(!annuel)}
+            className={cx("relative h-6 w-11 cursor-pointer rounded-full transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lagon", annuel ? "bg-lagon" : "bg-creme/15")}
+          >
+            <span className={cx("absolute top-0.5 size-5 rounded-full bg-creme shadow transition-all", annuel ? "left-[22px]" : "left-0.5")} />
+          </button>
+          <button onClick={() => setAnnuel(true)} className={cx("cursor-pointer py-2", annuel ? "text-creme" : "text-taupe")}>Annuel</button>
+          <span className="font-mono text-[12.5px] text-or">−20 %</span>
+        </div>
+
+        <div className="mt-12 grid items-stretch gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {offresLogiciel.map((o, i) => {
+            const prix = prixParMois(o, annuel);
+            const lien = o.cle === "entreprise" ? liensLogiciel.contact : `${liensLogiciel.essai}?offre=${o.cle}`;
+            return (
+              <Apparition
+                key={o.cle}
+                delai={i * 70}
+                className={cx(
+                  "relative flex flex-col rounded-2xl p-6",
+                  o.misEnAvant ? "border border-lagon/45 bg-nuit-2 shadow-[0_0_80px_-20px_rgba(201,169,124,0.35)]" : "border border-creme/[0.08] bg-nuit-2/60",
+                )}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-xl font-medium tracking-[-0.02em] text-creme">{o.nom}</h3>
+                  {o.misEnAvant && <span className="rounded-full bg-lagon/15 px-2.5 py-1 text-[12px] font-medium text-or">Recommandé</span>}
+                </div>
+                <p className="mt-1.5 min-h-10 text-sm text-taupe">{o.accroche}</p>
+                <div className="mt-6 min-h-[64px]">
+                  {prix === null ? (
+                    <span className="text-[2rem] font-medium tracking-[-0.03em] text-creme">Sur devis</span>
+                  ) : (
+                    <>
+                      <span className="text-[2.6rem] font-medium tracking-[-0.04em] text-creme">{euros(prix)}</span>
+                      {prix > 0 && <span className="ml-1 text-taupe">/utilisateur/mois</span>}
+                      <p className="mt-0.5 font-mono text-[12px] text-taupe-2">{prix > 0 ? `HT${annuel ? ", facturé à l'année" : ", sans engagement"}` : "pour toujours"}</p>
+                    </>
+                  )}
+                </div>
+                <LienBouton href={lien} variante={o.misEnAvant ? "lagon" : "nuit"} taille="lg" className="mt-6 w-full">
+                  {o.bouton}
+                </LienBouton>
+                <ul className="mt-6 space-y-2.5">
+                  {o.points.map((p) => (
+                    <li key={p} className="flex gap-2.5 text-[14.5px] text-taupe">
+                      <Check className="mt-0.5 size-4 shrink-0 text-lagon" aria-hidden /> {p}
+                    </li>
+                  ))}
+                </ul>
+              </Apparition>
+            );
+          })}
+        </div>
+        <p className="mt-6 text-center text-[14px] text-taupe-2">
+          L&apos;offre Business s&apos;essaie {joursEssai} jours, sans carte bancaire. Les crédits IA se partagent entre les membres de l&apos;espace.
+        </p>
+
+        {comparatif && (
+          <div className="mt-20">
+            <h2 className="titre-pub text-3xl text-creme md:text-4xl">Comparatif détaillé</h2>
+            <div className="defile-sombre mt-8 overflow-x-auto rounded-2xl border border-creme/[0.08] bg-nuit-2/60">
+              <table className="w-full min-w-[760px] text-sm">
+                <thead className="bg-nuit-2">
+                  <tr className="border-b border-creme/[0.08]">
+                    <th className="w-[28%] px-5 py-4 text-left font-medium text-taupe">Fonction</th>
+                    {offresLogiciel.map((o) => (
+                      <th key={o.cle} className="px-5 py-4 text-center text-lg font-medium text-creme">{o.nom}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparatifLogiciel.map((l) => (
+                    <tr key={l.label} className="border-t border-creme/[0.06]">
+                      <td className="px-5 py-3 text-taupe">{l.label}</td>
+                      {l.valeurs.map((v, i) => (
+                        <td key={i} className="px-5 py-3 text-center text-creme">
+                          {v === "Oui" ? <Check className="mx-auto size-4 text-lagon" aria-label="Oui" /> : v === "—" ? <Minus className="mx-auto size-4 text-creme/25" aria-label="Non" /> : v}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-xs text-taupe-2">Prix hors taxes, par utilisateur et par mois. Paiement annuel : −20 %.</p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Offre complémentaire : sites web ---------- */
+
+export function SitesWeb() {
+  return (
+    <section className="border-t border-creme/[0.06]">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-20 md:grid-cols-[1.2fr_1fr] md:py-24">
+        <div>
+          <p className="font-mono text-[12.5px] tracking-wide text-or uppercase">Aussi chez {marque.nom}</p>
+          <h2 className="titre-pub mt-3 text-[2rem] leading-[1.08] text-creme md:text-[2.6rem]">
+            Votre site web, <span className="text-taupe">créé en une minute et hébergé avec le reste.</span>
+          </h2>
+          <p className="mt-5 max-w-lg text-taupe">
+            Décrivez votre activité, le créateur compose votre site. Domaine, emails professionnels et hébergement inclus, dès 3,90 € par mois.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <LienBouton href="/sites" variante="nuit" taille="lg">
+              Découvrir les sites web <ArrowRight className="size-4" />
+            </LienBouton>
+          </div>
+        </div>
+        <Fragment className="space-y-2 p-5 font-sans text-[14px]">
+          {["Créateur de site IA, 38 métiers", "Hébergement, WordPress et applications", "Noms de domaine et emails professionnels", "Serveurs VPS"].map((t) => (
+            <p key={t} className="flex items-center gap-2.5 text-creme"><Check className="size-4 text-lagon" aria-hidden /> {t}</p>
+          ))}
+        </Fragment>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- FAQ et appel final ---------- */
+
+const questions = [
+  ["Puis-je n'utiliser que certains modules ?", "Oui. Vous activez les modules dont vous avez besoin : deux avec l'offre gratuite, six avec Pro, tous avec Business. Vous pouvez en changer à tout moment."],
+  ["Mes factures sont-elles au bon format ?", "Les factures sont produites en PDF au format Factur-X, avec une numérotation continue. Elles s'envoient par email, se relancent automatiquement et se règlent en ligne."],
+  ["Mes données sont-elles protégées ?", "Chaque entreprise est isolée jusque dans la base de données. Connexion avec double authentification, rôles et permissions, journal d'audit et export complet de vos données."],
+  ["Le logiciel fonctionne-t-il sans connexion ?", "En partie : les écrans déjà consultés restent lisibles et vos créations sont envoyées au retour de la connexion. L'application terrain garde la tournée du jour sans réseau."],
+  ["Comment fonctionne l'assistant IA ?", "Ctrl + J l'ouvre depuis n'importe quel écran. Une question consomme 1 crédit, la lecture d'un document 3 crédits, sur le quota mensuel de votre offre. Il n'exécute aucune action sans votre confirmation."],
+  ["Puis-je reprendre mes données existantes ?", "Oui, par import de fichiers. Et vous pouvez tout exporter à tout moment en PDF, Excel ou CSV."],
+  ["Comment essayer ?", `L'offre gratuite n'a pas de limite de durée. L'offre Business s'essaie ${joursEssai} jours, sans carte bancaire.`],
+];
+
+export function FaqLogiciel() {
+  const [ouverte, setOuverte] = useState<number | null>(0);
+  return (
+    <section id="faq" className="scroll-mt-20 border-t border-creme/[0.06]">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:py-32 lg:grid-cols-[1fr_1.6fr]">
+        <div>
+          <TitreSection surtitre="Questions fréquentes" affirmation="Avant de vous lancer." />
+          <p className="mt-5 text-taupe">
+            Une autre question ?{" "}
+            <a href={liensLogiciel.contact} className="text-creme underline decoration-creme/30 underline-offset-4 hover:decoration-lagon">Écrivez-nous</a>.
+          </p>
+        </div>
+        <div className="divide-y divide-creme/[0.08] border-y border-creme/[0.08]">
+          {questions.map(([q, r], i) => (
+            <div key={q}>
+              <h3>
+                <button
+                  onClick={() => setOuverte(ouverte === i ? null : i)}
+                  className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 py-5 text-left focus-visible:outline-2 focus-visible:outline-lagon"
+                  aria-expanded={ouverte === i}
+                >
+                  <span className="text-[17px] font-medium text-creme">{q}</span>
+                  {ouverte === i ? <Minus className="size-4 shrink-0 text-taupe" aria-hidden /> : <Plus className="size-4 shrink-0 text-taupe" aria-hidden />}
+                </button>
+              </h3>
+              {ouverte === i && <p className="animate-apparait pb-6 text-[15px] leading-relaxed text-taupe">{r}</p>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function AppelLogiciel() {
+  return (
+    <section className="relative overflow-hidden border-t border-creme/[0.06]">
+      <div aria-hidden className="pointer-events-none absolute bottom-0 left-1/2 h-[500px] w-[1000px] -translate-x-1/2 translate-y-1/3 rounded-full bg-[radial-gradient(closest-side,rgba(201,169,124,0.25),transparent)] blur-2xl" />
+      <div className="relative mx-auto max-w-6xl px-6 py-28 text-center md:py-40">
+        <Apparition>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/marque/sebt-icone-sombre.svg" alt="" width={56} height={56} className="mx-auto size-14 rounded-2xl" />
+          <h2 className="titre-pub mx-auto mt-8 max-w-3xl text-[2.5rem] leading-[1.04] text-creme md:text-7xl">
+            Gagnez du temps,
+            <span className="block text-taupe">dès cette semaine.</span>
+          </h2>
+          <p className="mx-auto mt-6 max-w-md text-lg text-taupe">Gratuit pour démarrer. Business offert {joursEssai} jours, sans carte bancaire.</p>
+          <LienBouton href={liensLogiciel.essai} variante="lagon" taille="xl" className="mt-10">
+            Essayer gratuitement <ArrowRight className="size-4" />
+          </LienBouton>
+        </Apparition>
+      </div>
+    </section>
+  );
+}

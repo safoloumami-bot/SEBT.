@@ -4,9 +4,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo, LienBouton, cx } from "@/components/ui";
-import { navigation, marque } from "@/config/marque";
+import { navigation, navigationSites, marque, liensLogiciel } from "@/config/marque";
 
-export function Entete() {
+// « logiciel » : site principal (logiciel de gestion) ; « sites » : création et hébergement de sites.
+export function Entete({ espace = "logiciel" }: { espace?: "logiciel" | "sites" }) {
+  const liens = espace === "sites" ? navigationSites : navigation;
+  const connexion = espace === "sites" ? "/connexion" : liensLogiciel.connexion;
+  const commencer = espace === "sites" ? "/inscription" : liensLogiciel.essai;
+  const libelle = espace === "sites" ? "Créer mon site" : "Essai gratuit";
   const [ouvert, setOuvert] = useState(false);
   const [defile, setDefile] = useState(false);
 
@@ -30,7 +35,7 @@ export function Entete() {
             <Logo clair className="h-6" />
           </Link>
           <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
-            {navigation.map((n) => (
+            {liens.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
@@ -42,11 +47,11 @@ export function Entete() {
           </nav>
         </div>
         <div className="hidden items-center gap-2 lg:flex">
-          <Link href="/connexion" className="rounded-full px-3 py-2 text-sm text-taupe transition hover:text-creme focus-visible:outline-2 focus-visible:outline-lagon">
+          <Link href={connexion} className="rounded-full px-3 py-2 text-sm text-taupe transition hover:text-creme focus-visible:outline-2 focus-visible:outline-lagon">
             Connexion
           </Link>
-          <LienBouton href="/inscription" variante="lagon" className="h-9 !px-4 !text-[13.5px]">
-            Commencer
+          <LienBouton href={commencer} variante="lagon" className="h-9 !px-4 !text-[13.5px]">
+            {libelle}
           </LienBouton>
         </div>
         <button
@@ -60,14 +65,14 @@ export function Entete() {
       </div>
       {ouvert && (
         <div className="border-t border-creme/[0.08] px-6 pb-6 lg:hidden">
-          {navigation.map((n) => (
+          {liens.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOuvert(false)} className="block border-b border-creme/[0.06] py-3.5 text-[15px] text-creme/90">
               {n.label}
             </Link>
           ))}
           <div className="mt-5 flex gap-2">
-            <LienBouton href="/connexion" variante="nuit" taille="lg" className="flex-1">Connexion</LienBouton>
-            <LienBouton href="/inscription" variante="lagon" taille="lg" className="flex-1">Commencer</LienBouton>
+            <LienBouton href={connexion} variante="nuit" taille="lg" className="flex-1">Connexion</LienBouton>
+            <LienBouton href={commencer} variante="lagon" taille="lg" className="flex-1">{libelle}</LienBouton>
           </div>
         </div>
       )}

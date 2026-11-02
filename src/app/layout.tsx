@@ -10,7 +10,7 @@ import "@fontsource-variable/bricolage-grotesque";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: `${marque.nom} : création et hébergement de sites et d'applications`, template: `%s · ${marque.nom}` },
+  title: { default: `${marque.nom} : le logiciel de gestion des TPE et PME`, template: `%s · ${marque.nom}` },
   description: marque.accroche,
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-touch-icon.png" },
 };

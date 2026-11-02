@@ -3,17 +3,39 @@
 export const marque = {
   nom: "sebt",
   domaine: "sebt.cloud",
-  slogan: "Créez, hébergez, gagnez du temps.",
+  slogan: "Toute votre entreprise, en moins de temps.",
   accroche:
-    "Sites, applications, domaines, emails et serveurs : tout au même endroit, piloté par une IA qui agit avec votre accord.",
+    "Clients, devis, factures, plannings, stocks et trésorerie dans un seul logiciel, avec un assistant IA qui agit seulement avec votre accord.",
   emailSupport: "bonjour@sebt.cloud",
+  emailCommercial: "commercial@sebt.cloud",
   annee: 2026,
+  /**
+   * Adresse de l'application de gestion (le dépôt Quercy déployé).
+   * À remplacer par l'adresse réelle de votre déploiement.
+   */
+  urlLogiciel: "https://app.sebt.cloud",
 } as const;
 
+export const liensLogiciel = {
+  essai: `${marque.urlLogiciel}/inscription`,
+  connexion: `${marque.urlLogiciel}/connexion`,
+  contact: `mailto:${marque.emailCommercial}`,
+} as const;
+
+/** Menu du site public (logiciel de gestion). */
 export const navigation = [
-  { label: "Créateur IA", href: "/#createur" },
-  { label: "Hébergement", href: "/#services" },
-  { label: "Domaines", href: "/#domaines" },
-  { label: "Agent IA", href: "/#agent" },
+  { label: "Modules", href: "/#modules" },
+  { label: "Assistant IA", href: "/#assistant" },
+  { label: "Application terrain", href: "/#terrain" },
   { label: "Tarifs", href: "/tarifs" },
+  { label: "Sites web", href: "/sites" },
+] as const;
+
+/** Menu des pages « Sites web » (création et hébergement de sites). */
+export const navigationSites = [
+  { label: "Créateur IA", href: "/sites#createur" },
+  { label: "Hébergement", href: "/sites#services" },
+  { label: "Domaines", href: "/sites#domaines" },
+  { label: "Tarifs", href: "/sites/tarifs" },
+  { label: "Logiciel de gestion", href: "/" },
 ] as const;

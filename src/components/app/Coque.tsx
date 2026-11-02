@@ -64,7 +64,7 @@ export function Coque({ children }: { children: ReactNode }) {
           <p className="mt-2 text-gris">Reconnectez-vous pour accéder à votre espace.</p>
           <div className="mt-6 flex justify-center gap-2">
             <LienBouton href="/connexion">Se connecter</LienBouton>
-            <LienBouton href="/" variante="secondaire">Accueil</LienBouton>
+            <LienBouton href="/sites" variante="secondaire">Accueil</LienBouton>
           </div>
         </div>
       </div>
@@ -153,7 +153,7 @@ export function Coque({ children }: { children: ReactNode }) {
               <p className="truncate text-xs text-gris">{etat.compte.email}</p>
             </div>
             <Link href="/app/parametres" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-encre/5"><Settings className="size-4" /> Paramètres</Link>
-            <Link href="/" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-encre/5"><HelpCircle className="size-4" /> Site public</Link>
+            <Link href="/sites" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-encre/5"><HelpCircle className="size-4" /> Site public</Link>
             <button onClick={reinitialiser} className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-encre/5"><RotateCcw className="size-4" /> Réinitialiser la démo</button>
             <button onClick={() => { deconnecter(); router.push("/"); }} className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#b8391c] hover:bg-corail-pale/50"><LogOut className="size-4" /> Se déconnecter</button>
           </div>

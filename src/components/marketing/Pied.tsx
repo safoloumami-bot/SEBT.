@@ -1,41 +1,40 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui";
-import { marque } from "@/config/marque";
+import { marque, liensLogiciel } from "@/config/marque";
 
 const colonnes = [
   {
-    titre: "Créer",
+    titre: "Logiciel",
     liens: [
-      ["Créateur de site IA", "/#createur"],
-      ["Modèles", "/#createur"],
-      ["Boutique en ligne", "/#services"],
-      ["Générateur de logo", "/#createur"],
+      ["Modules", "/#modules"],
+      ["Assistant IA", "/#assistant"],
+      ["Application terrain", "/#terrain"],
+      ["Tarifs", "/tarifs"],
     ],
   },
   {
-    titre: "Héberger",
+    titre: "Sites web",
     liens: [
-      ["Hébergement web", "/tarifs"],
-      ["WordPress", "/#services"],
-      ["Applications Node, Python, Docker", "/#services"],
-      ["Serveurs VPS", "/tarifs#vps"],
+      ["Créateur de site IA", "/sites#createur"],
+      ["Hébergement et WordPress", "/sites#services"],
+      ["Noms de domaine", "/sites#domaines"],
+      ["Tarifs des sites", "/sites/tarifs"],
     ],
   },
   {
-    titre: "Domaines & emails",
+    titre: "Ressources",
     liens: [
-      ["Rechercher un domaine", "/#domaines"],
-      ["Transférer un domaine", "/#domaines"],
-      ["Emails professionnels", "/#services"],
+      ["Partout, même hors ligne", "/#partout"],
+      ["Sécurité", "/#securite"],
+      ["Questions fréquentes", "/#faq"],
     ],
   },
   {
     titre: "sebt",
     liens: [
-      ["Tarifs", "/tarifs"],
-      ["Agent IA", "/#agent"],
-      ["Statut des services", "/#"],
-      ["Contact", `mailto:${marque.emailSupport}`],
+      ["Se connecter", liensLogiciel.connexion],
+      ["Contact commercial", liensLogiciel.contact],
+      ["Support", `mailto:${marque.emailSupport}`],
     ],
   },
 ];
@@ -47,7 +46,7 @@ export function Pied() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div className="col-span-2 md:col-span-1">
             <Logo clair className="h-6" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-taupe">{marque.slogan} Hébergement européen, support humain en français.</p>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-taupe">{marque.slogan} Le logiciel de gestion des TPE, PME et indépendants.</p>
           </div>
           {colonnes.map((c) => (
             <nav key={c.titre} aria-label={c.titre}>

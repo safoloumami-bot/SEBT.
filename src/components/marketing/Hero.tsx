@@ -50,7 +50,7 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-6xl px-6 pt-16 pb-24 md:pt-24">
         <Link
-          href="/#agent"
+          href="/sites#agent"
           className="group inline-flex items-center gap-2 rounded-full border border-creme/10 bg-creme/[0.04] py-1.5 pr-3 pl-1.5 text-[13px] text-taupe transition hover:border-creme/20 hover:text-creme"
         >
           <span className="rounded-full bg-lagon/15 px-2 py-0.5 text-[12px] font-medium text-or">Nouveau</span>

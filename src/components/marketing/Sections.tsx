@@ -15,7 +15,7 @@ import { Apparition } from "./Apparition";
 /* ---------- Briques communes ---------- */
 
 // Titre de section en deux tons : une affirmation, puis une précision en gris.
-function TitreSection({ surtitre, affirmation, precision, centre = false, niveau = 2 }: { surtitre?: string; affirmation: string; precision?: string; centre?: boolean; niveau?: 1 | 2 }) {
+export function TitreSection({ surtitre, affirmation, precision, centre = false, niveau = 2 }: { surtitre?: string; affirmation: string; precision?: string; centre?: boolean; niveau?: 1 | 2 }) {
   const Balise = niveau === 1 ? "h1" : "h2";
   return (
     <Apparition className={cx("max-w-3xl", centre && "mx-auto text-center")}>
@@ -27,7 +27,7 @@ function TitreSection({ surtitre, affirmation, precision, centre = false, niveau
   );
 }
 
-function Fragment({ children, className }: { children: ReactNode; className?: string }) {
+export function Fragment({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cx("rounded-xl border border-creme/[0.07] bg-nuit p-4 font-mono text-[12.5px] leading-relaxed text-taupe", className)}>{children}</div>;
 }
 
@@ -35,7 +35,7 @@ const ok = <Check className="inline size-3.5 text-lagon" aria-hidden />;
 
 /* ---------- Promesses (sous le hero) ---------- */
 
-export function Promesses() {
+export function PromessesSites() {
   const items = [
     ["Même prix", "au renouvellement"],
     ["Sans engagement", "facturé au mois"],
@@ -219,7 +219,7 @@ export function Pourquoi() {
       <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <TitreSection surtitre={`Pourquoi ${marque.nom}`} affirmation="Ce que les hébergeurs classiques ne font pas." />
-          <Link href="/tarifs" className="group inline-flex shrink-0 items-center gap-1.5 text-[15px] text-creme hover:text-or">
+          <Link href="/sites/tarifs" className="group inline-flex shrink-0 items-center gap-1.5 text-[15px] text-creme hover:text-or">
             Comparer les offres <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
           </Link>
         </div>
