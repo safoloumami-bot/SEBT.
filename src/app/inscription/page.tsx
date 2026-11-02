@@ -8,7 +8,7 @@ import { Bouton, Champ, Etiquette, cx } from "@/components/ui";
 import { useStore } from "@/lib/store";
 import { offresWeb } from "@/config/offres";
 import { genererSite } from "@/lib/generateur";
-import { siteMemorise } from "@/lib/ia/client";
+import { siteMemorise } from "@/lib/site-memorise";
 import type { Compte } from "@/lib/types";
 
 function Formulaire() {

@@ -86,6 +86,25 @@ function Trait({ motif, couleur, variante }: { motif: Motif; couleur: string; va
           <path d="M60 520 C 260 490, 460 530, 740 495" opacity="0.5" />
         </g>
       );
+    case "fleur":
+      return (
+        <g {...p} transform={`translate(${(v - 1.5) * 40} 0)`}>
+          {[0, 1, 2].map((i) => {
+            const x = 300 + i * 100;
+            const y = 230 - (i % 2) * 50;
+            return (
+              <g key={i} opacity={1 - i * 0.12}>
+                <path d={`M${x} ${y + 30} C ${x - 10} ${y + 140}, ${x + 30} ${y + 200}, 400 480`} />
+                {[0, 72, 144, 216, 288].map((a) => (
+                  <ellipse key={a} cx={x} cy={y - 22} rx="14" ry="26" transform={`rotate(${a} ${x} ${y})`} />
+                ))}
+                <circle cx={x} cy={y} r="9" />
+              </g>
+            );
+          })}
+          <path d="M340 480 h120 l-15 60 h-90 z" opacity="0.8" />
+        </g>
+      );
     case "colonne":
       return (
         <g {...p}>

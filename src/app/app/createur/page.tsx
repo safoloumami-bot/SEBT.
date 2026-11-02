@@ -7,8 +7,7 @@ import { TitrePage } from "@/components/app/Coque";
 import { ApercuSite } from "@/components/ApercuSite";
 import { Bouton, Carte, Pastille, cx } from "@/components/ui";
 import { useStore } from "@/lib/store";
-import { exemplesPrompts, type SiteGenere } from "@/lib/generateur";
-import { genererSiteIA, modifierSiteIA } from "@/lib/ia/client";
+import { genererSite, modifierSite, exemplesPrompts, type SiteGenere } from "@/lib/generateur";
 
 interface Message { qui: "vous" | "ia"; texte: string }
 
@@ -40,12 +39,8 @@ function Createur() {
   async function generer(texte = description) {
     if (!texte.trim()) return;
     setEnCours(true);
-    const { site: g, erreur } = await genererSiteIA(texte);
-    if (erreur) {
-      setMessages((m) => [...m, { qui: "ia", texte: erreur }]);
-      setEnCours(false);
-      return;
-    }
+    await new Promise((r) => setTimeout(r, 1600));
+    const g = genererSite(texte);
     consommerCredits(5);
     setGenere(g);
     setHistorique([]);
@@ -62,7 +57,8 @@ function Createur() {
     setSaisie("");
     setMessages((m) => [...m, { qui: "vous", texte }]);
     setEnCours(true);
-    const { site, reponse } = await modifierSiteIA(genere, texte);
+    await new Promise((r) => setTimeout(r, 700));
+    const { site, reponse } = modifierSite(genere, texte);
     setHistorique((h) => [...h, genere]);
     setGenere(site);
     consommerCredits(1);

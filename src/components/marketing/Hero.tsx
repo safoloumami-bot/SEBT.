@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUp, Check, Lock, RotateCcw } from "lucide-react";
 import { genererSite, exemplesPrompts, type SiteGenere } from "@/lib/generateur";
-import { genererSiteIA, memoriserSite } from "@/lib/ia/client";
+import { memoriserSite } from "@/lib/site-memorise";
 import { ApercuSite } from "@/components/ApercuSite";
 import { Bouton } from "@/components/ui";
 import { marque } from "@/config/marque";
@@ -22,29 +22,18 @@ export function Hero() {
   const [prompt, setPrompt] = useState("");
   const [etape, setEtape] = useState(-1);
   const [site, setSite] = useState<SiteGenere | null>(null);
-  const [alerte, setAlerte] = useState("");
   const zone = useRef<HTMLDivElement>(null);
 
   async function lancer(texte = prompt) {
     if (!texte.trim() || etape >= 0) return;
     setPrompt(texte);
     setSite(null);
-    setAlerte("");
     setTimeout(() => zone.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
-    // Les étapes défilent pendant que le site est généré (quelques secondes avec Claude)
-    let fini = false;
-    const requete = genererSiteIA(texte).finally(() => (fini = true));
     for (let i = 0; i < etapesGeneration.length; i++) {
       setEtape(i);
-      await new Promise((r) => setTimeout(r, i < etapesGeneration.length - 1 ? 700 : 0));
-      if (i === etapesGeneration.length - 2 && !fini) {
-        // reste sur l'avant-dernière étape tant que la réponse n'est pas arrivée
-        await requete;
-      }
+      await new Promise((r) => setTimeout(r, 420));
     }
-    const { site: nouveau, erreur } = await requete;
-    if (erreur) setAlerte(erreur);
-    setSite(nouveau);
+    setSite(genererSite(texte));
     setEtape(-1);
   }
 
@@ -164,7 +153,6 @@ export function Hero() {
               </div>
             )}
           </div>
-          {alerte && <p className="mt-4 text-sm text-or" role="status">{alerte}</p>}
           {site && (
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Bouton taille="lg" variante="lagon" onClick={() => {

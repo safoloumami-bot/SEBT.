@@ -1,3 +1,6 @@
+import { directions, metiers, type Metier } from "./metiers";
+import { luminance } from "./couleurs";
+
 // Générateur de site « IA » simulé. Il lit la description, devine le secteur, le nom et la
 // ville, puis compose un site. En production, cette fonction est remplacée par un appel à un
 // modèle (ex. API Claude) qui renvoie la même structure JSON : l'interface ne change pas.
@@ -20,7 +23,7 @@ export type Typo = "elegante" | "editoriale" | "moderne" | "chaleureuse";
 /** Mise en page du premier écran. */
 export type Mise = "plein" | "partage" | "editorial";
 /** Illustration générée pour les visuels (en attendant les vraies photos du client). */
-export type Motif = "assiette" | "pain" | "arche" | "outil" | "elan" | "objet" | "cadre" | "colonne" | "vague";
+export type Motif = "assiette" | "pain" | "arche" | "outil" | "elan" | "objet" | "cadre" | "colonne" | "vague" | "fleur";
 
 export interface SiteGenere {
   nom: string;
@@ -327,6 +330,78 @@ const modeles: Modele[] = [
       { type: "contact", surtitre: "Contact", titre: "Premier rendez-vous" },
     ],
   },
+  {
+    cle: "Santé & soins",
+    motsCles: ["kiné", "ostéopathe", "osteopathe", "psychologue", "infirmier", "infirmière", "sage-femme", "orthophoniste", "podologue", "diététicien", "dieteticien", "dentiste", "médecin", "medecin", "cabinet médical", "naturopathe", "sophrologue", "thérapeute", "therapeute"],
+    nomParDefaut: "Cabinet Équilibre",
+    palette: { fond: "#f6f8f7", texte: "#15302b", accent: "#2f7d6d", doux: "#e4eeeb" },
+    typo: "moderne",
+    mise: "partage",
+    motif: "arche",
+    arrondi: "pilule",
+    hero: (n, v) => ({ surtitre: `Cabinet${dansVille(v)}`, titre: "Prendre soin de vous, à votre rythme", sousTitre: `${n} vous reçoit sur rendez-vous, avec du temps pour écouter et expliquer.`, cta: "Prendre rendez-vous", ctaSecondaire: "Les consultations" }),
+    sections: () => [
+      { type: "atouts", titre: "Le cabinet", items: [
+        { titre: "Sur rendez-vous", texte: "En ligne ou par téléphone, avec des créneaux en soirée." },
+        { titre: "Du temps pour vous", texte: "Une première consultation pour faire le point, sans précipitation." },
+        { titre: "Un suivi clair", texte: "Des explications et des conseils à appliquer chez vous." },
+      ] },
+      { type: "services", surtitre: "Consultations", titre: "Pour quoi consulter ?", items: [
+        { titre: "Douleurs", texte: "Dos, cervicales, articulations, tensions." },
+        { titre: "Après une blessure", texte: "Retrouver mobilité et confiance." },
+        { titre: "Prévention", texte: "Garder un corps en forme, au travail comme au sport." },
+      ] },
+      { type: "etapes", surtitre: "Comment ça se passe", titre: "Votre première consultation", items: [
+        { titre: "Prise de rendez-vous", texte: "En ligne, en quelques clics." },
+        { titre: "Bilan", texte: "On fait le point sur votre situation et vos attentes." },
+        { titre: "Séance", texte: "Un accompagnement adapté, expliqué pas à pas." },
+      ] },
+      { type: "tarifs", surtitre: "Tarifs", titre: "Consultations", items: [
+        { titre: "Première consultation", texte: "[Durée]", prix: "[Tarif]" },
+        { titre: "Consultation de suivi", texte: "[Durée]", prix: "[Tarif]" },
+      ] },
+      { type: "faq", surtitre: "Questions fréquentes", titre: "Avant de venir", items: [
+        { titre: "Combien de temps dure une consultation ?", texte: "[Indiquez la durée habituelle d'une séance.]" },
+        { titre: "Les séances sont-elles remboursées ?", texte: "[Précisez les conditions de prise en charge par l'Assurance maladie et les mutuelles.]" },
+        { titre: "Le cabinet est-il accessible ?", texte: "[Précisez l'accès, le stationnement et l'accessibilité.]" },
+      ] },
+      { type: "appel", titre: "Un créneau cette semaine ?", cta: "Prendre rendez-vous" },
+      { type: "contact", surtitre: "Le cabinet", titre: "Nous trouver" },
+    ],
+  },
+  {
+    cle: "Hébergement",
+    motsCles: ["chambre d'hôtes", "gîte", "gite", "hôtel", "hotel", "camping", "auberge", "location saisonnière", "location de vacances"],
+    nomParDefaut: "La Maison des Prés",
+    palette: { fond: "#f6f1e7", texte: "#2a241b", accent: "#6b7a3a", doux: "#ebe3d1" },
+    typo: "elegante",
+    mise: "plein",
+    motif: "arche",
+    arrondi: "doux",
+    bandeau: () => "Réservez en direct : meilleur prix garanti",
+    hero: (n, v) => ({ surtitre: `Séjours${dansVille(v)}`, titre: `${n}, une étape au calme`, sousTitre: "Des chambres confortables, un petit-déjeuner fait maison et un accueil attentif.", cta: "Réserver un séjour", ctaSecondaire: "Les chambres" }),
+    sections: () => [
+      { type: "atouts", titre: "Pourquoi séjourner ici", items: [
+        { titre: "Petit-déjeuner maison", texte: "Pain frais, confitures et produits de la région." },
+        { titre: "Au calme", texte: "Pour dormir vraiment, et repartir reposé." },
+        { titre: "Accueil attentif", texte: "Des conseils pour découvrir les environs." },
+      ] },
+      { type: "tarifs", surtitre: "Les chambres", titre: "Choisissez votre chambre", items: [
+        { titre: "Chambre Prairie", texte: "2 personnes · vue jardin", prix: "95 € / nuit" },
+        { titre: "Chambre Tilleul", texte: "2 personnes · baignoire", prix: "110 € / nuit", tag: "Coup de cœur" },
+        { titre: "Suite Familiale", texte: "4 personnes · deux pièces", prix: "150 € / nuit" },
+      ] },
+      { type: "galerie", surtitre: "En images", titre: "La maison", items: [{ titre: "Le jardin" }, { titre: "Les chambres" }, { titre: "Le petit-déjeuner" }, { titre: "Les environs" }] },
+      { type: "apropos", surtitre: "L'histoire", titre: "Une maison ouverte", texte: "Nous avons restauré cette maison pour y accueillir des voyageurs comme nous aurions aimé l'être. [Racontez ici votre histoire.]" },
+      { type: "faq", surtitre: "Infos pratiques", titre: "Bon à savoir", items: [
+        { titre: "À quelle heure arriver et partir ?", texte: "Arrivée à partir de 16 h, départ avant 11 h. [À adapter.]" },
+        { titre: "Les animaux sont-ils acceptés ?", texte: "[Précisez votre politique.]" },
+        { titre: "Peut-on se garer sur place ?", texte: "[Précisez les possibilités de stationnement.]" },
+      ] },
+      { type: "appel", titre: "Quelques jours au calme ?", cta: "Réserver un séjour" },
+      { type: "contact", surtitre: "Venir", titre: "Nous trouver" },
+    ],
+  },
 ];
 
 const modeleDefaut: Modele = {
@@ -380,36 +455,167 @@ function slug(s: string) {
 
 const paletteSombre = (accent: string) => ({ fond: "#121413", texte: "#eef0ec", accent, doux: "#1c1f1d" });
 
+/** Mot-clé présent en tant que mot (ou expression), au singulier ou au pluriel. */
+function contient(texte: string, mot: string) {
+  const echappe = mot.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^a-zà-ÿ])${echappe}(s|x)?([^a-zà-ÿ]|$)`).test(texte);
+}
+
+/** Mot présent sous une forme proche (chaleureux / chaleureuse, élégant / élégante…). */
+function contientRacine(texte: string, mot: string) {
+  const racine = mot.replace(/(x|e|s)$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^a-zà-ÿ])${racine}[a-zà-ÿ]{0,4}([^a-zà-ÿ]|$)`).test(texte);
+}
+
+/** Pertinence d'une liste de mots-clés : longueur du mot-clé le plus long trouvé (0 si aucun). */
+function pertinence(texte: string, mots: string[]) {
+  return mots.reduce((max, m) => (m.length > max && contient(texte, m) ? m.length : max), 0);
+}
+
+function empreinte(s: string) {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+// Détails de la description repris en points forts (remplacent les points génériques).
+const detailsDescription: { mots: string[]; atout: { titre: string; texte: string } }[] = [
+  { mots: ["bio", "biologique"], atout: { titre: "Bio", texte: "Des produits issus de l'agriculture biologique." } },
+  { mots: ["vegan", "végan", "végétalien", "vegetalien"], atout: { titre: "100 % végétal", texte: "Aucun produit d'origine animale." } },
+  { mots: ["sans gluten"], atout: { titre: "Sans gluten", texte: "Des options sans gluten, préparées avec soin." } },
+  { mots: ["fait maison", "maison"], atout: { titre: "Fait maison", texte: "Tout est préparé sur place." } },
+  { mots: ["local", "locaux", "circuit court", "producteurs"], atout: { titre: "Circuit court", texte: "Des producteurs proches, que nous connaissons." } },
+  { mots: ["livraison", "livrer"], atout: { titre: "Livraison", texte: "Commandez en ligne, on vous livre." } },
+  { mots: ["à emporter", "a emporter", "click and collect"], atout: { titre: "À emporter", texte: "Commandez, passez récupérer, c'est prêt." } },
+  { mots: ["terrasse"], atout: { titre: "Terrasse", texte: "Aux beaux jours, installez-vous dehors." } },
+  { mots: ["familial", "familiale", "en famille", "enfants"], atout: { titre: "En famille", texte: "Un accueil pensé aussi pour les enfants." } },
+  { mots: ["urgence", "urgences", "24h/24", "24 h/24"], atout: { titre: "Urgences", texte: "Joignables rapidement en cas d'imprévu." } },
+  { mots: ["domicile", "à domicile", "a domicile"], atout: { titre: "À domicile", texte: "Nous nous déplaçons chez vous." } },
+];
+
 export function genererSite(description: string): SiteGenere {
   const d = description.toLowerCase();
-  const modele = modeles.find((m) => m.motsCles.some((k) => d.includes(k))) ?? modeleDefaut;
-  const nom = extraireNom(description) ?? modele.nomParDefaut;
+  const h = empreinte(d.trim());
+  const choisir = <T,>(liste: T[], sel = 0): T => liste[(h + sel) % liste.length]!;
+
+  // 1. Métier précis, sinon famille, sinon modèle général
+  let metier: Metier | undefined;
+  let meilleur = 0;
+  for (const m of metiers) {
+    const p = pertinence(d, m.motsCles);
+    if (p > meilleur) [metier, meilleur] = [m, p];
+  }
+  let modele = metier ? modeles.find((m) => m.cle === metier!.famille) : undefined;
+  if (!modele) {
+    let best = 0;
+    for (const m of modeles) {
+      const p = pertinence(d, m.motsCles);
+      if (p > best) [modele, best] = [m, p];
+    }
+  }
+  modele ??= modeleDefaut;
+
   const ville = extraireVille(description);
+  const nom = extraireNom(description) ?? metier?.nom ?? modele.nomParDefaut;
+  const remplir = (t: string) => t.replaceAll("{nom}", nom).replaceAll("{ville}", ville ?? "").replaceAll("{aVille}", ville ? ` à ${ville}` : "");
+
+  // 2. Textes du premier écran : variantes du métier, choisies selon la description
+  const base = modele.hero(nom, ville);
+  const hero: SiteGenere["hero"] = metier
+    ? {
+        surtitre: remplir(metier.surtitre ?? base.surtitre),
+        titre: remplir(choisir(metier.titres)),
+        sousTitre: remplir(choisir(metier.sousTitres, 1)),
+        cta: metier.cta ?? base.cta,
+        ctaSecondaire: metier.ctaSecondaire ?? base.ctaSecondaire,
+      }
+    : base;
+
+  // 3. Sections de la famille, enrichies par le métier
+  const sections = structuredClone(modele.sections(nom, ville));
+  const avantAppel = (s: SectionSite) => {
+    const i = sections.findIndex((x) => x.type === "appel" || x.type === "contact");
+    sections.splice(i < 0 ? sections.length : i, 0, s);
+  };
+  if (metier?.liste) {
+    const cible = sections.find((s) => s.type === metier!.liste!.cible);
+    const nouvelle = { type: metier.liste.cible, surtitre: metier.liste.surtitre, titre: metier.liste.titre ?? cible?.titre ?? "Nos services", items: metier.liste.items };
+    if (cible) Object.assign(cible, { ...nouvelle, surtitre: nouvelle.surtitre ?? cible.surtitre, texte: undefined });
+    else sections.splice(1, 0, nouvelle);
+  }
+  if (metier?.galerie) {
+    const g = sections.find((s) => s.type === "galerie");
+    if (g) g.items = metier.galerie.map((titre) => ({ titre }));
+    else avantAppel({ type: "galerie", surtitre: "En images", titre: "Un aperçu", items: metier.galerie.map((titre) => ({ titre })) });
+  }
+  const atouts = sections.find((s) => s.type === "atouts");
+  if (atouts && metier?.atouts) atouts.items = structuredClone(metier.atouts);
+  if (metier?.faq) {
+    const f = sections.find((s) => s.type === "faq");
+    if (f) f.items = metier.faq;
+    else avantAppel({ type: "faq", surtitre: "Questions fréquentes", titre: "Vos questions", items: metier.faq });
+  }
+  if (metier?.apropos) {
+    const a = sections.find((s) => s.type === "apropos");
+    if (a) Object.assign(a, { texte: metier.apropos.texte, titre: metier.apropos.titre ?? a.titre });
+  }
+  if (metier?.appel) {
+    const a = sections.find((s) => s.type === "appel");
+    if (a) Object.assign(a, metier.appel);
+  }
+
+  // 4. Les détails de la description deviennent des points forts
+  if (atouts?.items) {
+    const trouves = detailsDescription.filter((x) => x.mots.some((m) => contient(d, m))).slice(0, 2);
+    trouves.forEach((x, i) => {
+      const pos = atouts.items!.length - 1 - i;
+      if (pos >= 0 && !atouts.items!.some((a) => a.titre === x.atout.titre)) atouts.items![pos] = { ...x.atout };
+    });
+  }
+  const annee = description.match(/depuis\s+(19\d{2}|20\d{2})/i)?.[1];
+  if (annee && atouts?.items?.length) atouts.items[0] = { titre: `Depuis ${annee}`, texte: "Un savoir-faire transmis et entretenu au fil des années." };
+
+  // 5. Ordre des sections légèrement varié
+  const iGal = sections.findIndex((s) => s.type === "galerie");
+  const iApr = sections.findIndex((s) => s.type === "apropos");
+  if (iGal >= 0 && iApr >= 0 && h % 3 === 1) [sections[iGal], sections[iApr]] = [sections[iApr]!, sections[iGal]!];
+
+  // 6. Direction artistique : selon le ton de la description, sinon variée d'une description à l'autre
+  const famille = directions[modele.cle] ?? directions.Entreprise!;
+  const candidates = [...(metier?.directions ?? []), ...famille];
+  const scores = candidates.map((c) => c.tags.filter((t) => contientRacine(d, t)).length);
+  const max = Math.max(...scores);
+  const da = max > 0 ? candidates[scores.indexOf(max)]! : choisir(metier?.directions?.length ? metier.directions : famille, 2);
+
   const site: SiteGenere = {
     nom,
-    secteur: modele.cle,
+    secteur: metier?.cle ?? modele.cle,
     ville,
-    palette: { ...modele.palette },
-    police: serifs.includes(modele.typo) ? "serif" : "sans",
-    typo: modele.typo,
-    mise: modele.mise,
-    motif: modele.motif,
-    arrondi: modele.arrondi,
-    hero: modele.hero(nom, ville),
+    palette: { ...da.palette },
+    police: serifs.includes(da.typo) ? "serif" : "sans",
+    typo: da.typo,
+    mise: da.mise,
+    motif: metier?.motif ?? modele.motif,
+    arrondi: da.arrondi,
+    hero,
     infos: {
-      bandeau: modele.bandeau?.(ville),
+      bandeau: metier?.bandeau ?? modele.bandeau?.(ville),
       telephone: "05 00 00 00 00",
       email: `contact@${slug(nom)}.fr`,
       adresse: ville ? `[Adresse], ${ville}` : "[Votre adresse]",
     },
-    sections: modele.sections(nom, ville),
+    sections,
   };
+
+  // Couleur demandée explicitement (« couleur dorée », « tons verts », « en bleu »), pas un
+  // simple mot de la description (« blé noir », « espaces verts »).
   for (const [mot, hex] of Object.entries(couleurs)) {
-    if (d.includes(mot)) site.palette.accent = hex;
+    const m = mot.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (new RegExp(`(couleurs?|tons?|teintes?|th[eè]me|palette|dominante|en)\\s+(?:[a-zà-ÿ]+\\s+){0,2}${m}(e|s|es)?([^a-zà-ÿ]|$)`).test(d)) site.palette.accent = hex;
   }
-  if (/sombre|dark|nuit/.test(d)) site.palette = paletteSombre(site.palette.accent === "#111111" ? "#e8e4dc" : site.palette.accent);
-  if (/élégant|elegant|chic|luxe/.test(d)) site.typo = "elegante";
-  if (/moderne|minimal/.test(d)) site.typo = "moderne";
+  const dejaSombre = luminance(site.palette.fond) < 0.2;
+  if (/sombre|dark|nuit/.test(d) && !dejaSombre) site.palette = paletteSombre(site.palette.accent === "#111111" ? "#e8e4dc" : site.palette.accent);
+  if (/\b(clair|lumineux)\b/.test(d) && dejaSombre) site.palette = { fond: "#fbfaf6", texte: "#14181a", accent: site.palette.accent, doux: "#eeece4" };
   return site;
 }
 
