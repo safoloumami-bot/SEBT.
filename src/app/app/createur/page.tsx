@@ -11,7 +11,7 @@ import { genererSite, modifierSite, exemplesPrompts, type SiteGenere } from "@/l
 
 interface Message { qui: "vous" | "ia"; texte: string }
 
-const suggestions = ["Passe en bleu", "Ajoute une section tarifs", "Thème sombre", "Titre : Le meilleur pain de la ville", "Ajoute une galerie", "Typographie élégante"];
+const suggestions = ["Passe en bleu", "Thème sombre", "Plus élégant", "Grande image en haut", "Ajoute une FAQ", "Titre : Le meilleur pain de la ville"];
 
 function Createur() {
   const router = useRouter();

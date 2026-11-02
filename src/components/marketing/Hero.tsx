@@ -146,9 +146,9 @@ export function Hero() {
                 </ul>
               </div>
             ) : (
-              <div className={`relative ${site ? "defile max-h-[600px] overflow-y-auto" : "max-h-[520px] overflow-hidden"}`}>
+              <div className={`relative ${site ? "defile max-h-[680px] overflow-y-auto" : "max-h-[600px] overflow-hidden"}`}>
                 <ApercuSite site={affiche} />
-                {!site && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-nuit-2 to-transparent" />}
+                {!site && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-nuit-2 to-transparent" />}
               </div>
             )}
           </div>

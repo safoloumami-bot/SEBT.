@@ -8,7 +8,7 @@ import type { Etat, Site, TypeSite, ActionAgent, EnregistrementDns, Compte } fro
 import type { SiteGenere } from "./generateur";
 import { etatDemo, uid, ilYa, dansJours } from "./donnees-demo";
 
-const CLE = "sebt-demo-v1";
+const CLE = "sebt-demo-v2";
 
 const etatVide: Etat = { ...etatDemo(), connecte: false };
 

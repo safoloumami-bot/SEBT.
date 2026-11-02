@@ -32,7 +32,7 @@ export function Miniature({ site, className }: { site: Site; className?: string 
   if (site.genere)
     return (
       <div className={cx("pointer-events-none relative overflow-hidden", className)}>
-        <div className="absolute top-0 left-0 w-[250%] origin-top-left scale-[0.4]">
+        <div className="absolute top-0 left-0 w-[400%] origin-top-left scale-[0.25]">
           <ApercuSite site={site.genere} compact />
         </div>
       </div>
