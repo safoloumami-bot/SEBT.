@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
-  ArrowRight, Bell, Building2, CalendarDays, Camera, Check, CircleAlert, Code, Download, FileText, FolderKanban,
+  ArrowRight, Bell, Building2, CalendarDays, Camera, Check, ChevronDown, CircleAlert, Code, Download, FileText, FolderKanban,
   Fingerprint, History, KeyRound, Landmark, LayoutDashboard, LifeBuoy, Lock, Minus, Monitor, Package, Plug, Plus,
   QrCode, Receipt, Search, ShieldCheck, ShoppingCart, Smartphone, Sparkles, SprayCan, UserRound, Users, WifiOff, Workflow,
 } from "lucide-react";
@@ -362,74 +362,206 @@ export function Assistant() {
 
 /* ---------- Application terrain ---------- */
 
-export function Terrain() {
+/** Courbe lissée (Catmull-Rom → Bézier) passant par les points donnés. */
+function courbe(points: [number, number][]) {
+  let d = `M${points[0]![0]},${points[0]![1]}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const [x0, y0] = points[i - 1] ?? points[i]!;
+    const [x1, y1] = points[i]!;
+    const [x2, y2] = points[i + 1]!;
+    const [x3, y3] = points[i + 2] ?? points[i + 1]!;
+    d += ` C${x1 + (x2 - x0) / 6},${y1 + (y2 - y0) / 6} ${x2 - (x3 - x1) / 6},${y2 - (y3 - y1) / 6} ${x2},${y2}`;
+  }
+  return d;
+}
+
+/** Écran du bureau : suivi des passages de la journée, en direct. */
+function EcranSuivi() {
+  // Passages réalisés, de 7 h à 15 h 30, par demi-heure (données fictives).
+  const faits = [0, 2, 5, 7, 8, 11, 13, 14, 17, 19, 22, 24, 25, 28, 31, 33, 35, 38];
+  const prevus = 48;
+  const L = 560, H = 190, pas = L / 20;
+  const pts = faits.map((v, i) => [i * pas, H - 8 - (v / prevus) * (H - 24)] as [number, number]);
+  const ligne = courbe(pts);
+  const dernier = pts.at(-1)!;
+  const agents = [
+    ["SM", "Sophie M.", "Résidence Les Tilleuls", "Sur place", "ok"],
+    ["KB", "Karim B.", "Cabinet Delmas", "En route", "attente"],
+    ["LR", "Léa R.", "Garage du Lot", "Retard 12 min", "retard"],
+  ] as const;
   return (
-    <section id="terrain" className="scroll-mt-20 border-t border-creme/[0.06]">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 md:py-32 lg:grid-cols-[1fr_1fr]">
-        <Apparition className="order-2 flex justify-center lg:order-1">
-          <div className="w-[300px] rounded-[2.6rem] border border-creme/12 bg-nuit-3 p-3 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.85)]" aria-hidden>
-            <div className="overflow-hidden rounded-[2rem] bg-[#fbf8f2] text-[#1f1b16]">
-              <div className="bg-[#1f1b16] px-5 pt-8 pb-6 text-[#f5efe4]">
-                <p className="text-[12px] opacity-70">Bonjour Sophie</p>
-                <p className="mt-1 text-[22px] font-semibold tracking-tight">5 passages aujourd&apos;hui</p>
-                <p className="mt-1 text-[12px] text-[#e2c99f]">Prochain : 09:00 · Cabinet Delmas</p>
+    <div className="rounded-[30px] bg-black p-2.5 shadow-[0_60px_160px_-40px_rgba(0,0,0,0.95)] ring-1 ring-creme/10">
+      <div className="flex overflow-hidden rounded-[22px] bg-[linear-gradient(160deg,#1d1813_0%,#120f0c_45%,#0d0b09_100%)]">
+        <aside className="w-[200px] shrink-0 border-r border-creme/[0.06] p-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/marque/sebt-logo-sombre.svg" alt="" className="mb-6 ml-2 h-5 w-auto" />
+          {[
+            [LayoutDashboard, "Suivi terrain", true],
+            [CalendarDays, "Planning"],
+            [Users, "Équipe"],
+            [Building2, "Sites"],
+            [CircleAlert, "Anomalies"],
+          ].map(([I, l, actif]) => {
+            const Icone = I as typeof Users;
+            return (
+              <div key={l as string} className={cx("mb-0.5 flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px]", actif ? "bg-creme/[0.06] text-or" : "text-taupe")}>
+                <Icone className="size-4" /> {l as string}
               </div>
-              <div className="space-y-2 p-4">
-                {[
-                  ["07:30", "Résidence Les Tilleuls", "Terminé", true],
-                  ["09:00", "Cabinet Delmas", "À venir", false],
-                  ["11:15", "Garage du Lot", "À venir", false],
-                ].map(([h, l, s, fait]) => (
-                  <div key={l as string} className="flex items-center gap-3 rounded-xl bg-white p-3 ring-1 ring-[#e7decf]">
-                    <span className="font-mono text-[12px] text-[#6b6257]">{h}</span>
-                    <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{l}</span>
-                    <span className={cx("text-[11px]", fait ? "text-[#2d6a3e]" : "text-[#82623a]")}>{s}</span>
-                  </div>
-                ))}
-                <div className="grid grid-cols-3 gap-2 pt-2 text-center text-[11px]">
-                  {[[QrCode, "Pointer"], [Camera, "Photo"], [CircleAlert, "Anomalie"]].map(([I, l]) => {
-                    const Icone = I as typeof QrCode;
-                    return (
-                      <div key={l as string}>
-                        <span className="mx-auto grid size-12 place-items-center rounded-full bg-[#1f1b16] text-[#e2c99f]"><Icone className="size-5" /></span>
-                        <p className="mt-1.5">{l as string}</p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+            );
+          })}
+        </aside>
+        <div className="min-w-0 flex-1 p-5">
+          <div className="rounded-2xl border border-creme/[0.06] bg-black/40 p-5">
+            <p className="flex items-center gap-1.5 text-[15px] text-creme">Passages du jour <ChevronDown className="size-4 text-taupe" /></p>
+            <p className="mt-3 text-[11.5px] text-taupe-2">Lundi 2 novembre · 15:30</p>
+            <p className="mt-1 text-[34px] font-medium tracking-[-0.03em] text-creme tabular-nums">
+              38 <span className="text-taupe-2">/ {prevus}</span>
+            </p>
+            <div className="mt-2 flex items-center gap-2 text-[11.5px] tabular-nums">
+              <span className="text-[#7fd49b]">+6 depuis 14 h</span>
+              <span className="rounded-md bg-[#7fd49b]/10 px-1.5 py-0.5 text-[#7fd49b]">79 % de la journée</span>
+            </div>
+            <svg viewBox={`0 0 ${L} ${H}`} className="mt-4 h-[150px] w-full overflow-visible" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="terrain-aire" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#e2c99f" stopOpacity="0.22" />
+                  <stop offset="100%" stopColor="#e2c99f" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              {[0.25, 0.5, 0.75].map((f) => (
+                <line key={f} x1="0" x2={L} y1={H * f} y2={H * f} stroke="#f5efe4" strokeOpacity="0.05" />
+              ))}
+              <line x1={dernier[0]} x2={L} y1={8 + 0} y2={8} stroke="#e2c99f" strokeOpacity="0.35" strokeDasharray="3 5" />
+              <path d={`${ligne} L${dernier[0]},${H} L0,${H} Z`} fill="url(#terrain-aire)" />
+              <path d={ligne} fill="none" stroke="#e2c99f" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <div className="mt-2 flex justify-between font-mono text-[10px] text-taupe-2">
+              {["07h", "09h", "11h", "13h", "15h", "17h"].map((h) => <span key={h}>{h}</span>)}
+            </div>
+            <div className="mt-4 flex gap-1.5 text-[11.5px] text-taupe">
+              {["Jour", "7J", "1M", "1A", "Tout"].map((t, i) => (
+                <span key={t} className={cx("rounded-full px-3 py-1", i === 0 && "bg-creme/10 text-creme")}>{t}</span>
+              ))}
             </div>
           </div>
-        </Apparition>
-        <div className="order-1 lg:order-2">
+          <p className="mt-5 px-1 text-[13px] text-taupe">Agents en tournée</p>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {agents.map(([ini, nom, site, etat, ton]) => (
+              <div key={nom} className="rounded-xl border border-creme/[0.06] bg-black/30 p-3">
+                <div className="flex items-center gap-2">
+                  <span className="grid size-7 place-items-center rounded-full bg-creme/10 text-[10.5px] text-or">{ini}</span>
+                  <span className="text-[12.5px] text-creme">{nom}</span>
+                </div>
+                <p className="mt-2 truncate text-[11.5px] text-taupe">{site}</p>
+                <p className={cx("mt-1 text-[11px]", ton === "ok" ? "text-[#7fd49b]" : ton === "retard" ? "text-[#f08a6f]" : "text-or")}>{etat}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Téléphone de l'agent : pointage de l'arrivée sur le site. */
+function TelephoneAgent() {
+  return (
+    <div className="w-[300px] rounded-[48px] bg-black p-2.5 shadow-[0_50px_120px_-20px_rgba(0,0,0,0.95)] ring-1 ring-creme/12">
+      <div className="overflow-hidden rounded-[40px] bg-[linear-gradient(180deg,#16120e_0%,#0d0b09_100%)] pb-6">
+        <div className="mx-auto mt-3 h-6 w-24 rounded-full bg-black" />
+        <div className="mt-4 flex justify-center">
+          <span className="flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-[14px] text-creme">
+            <span className="grid size-8 place-items-center rounded-full bg-or text-[#1f1b16]"><Building2 className="size-4" /></span>
+            Les Tilleuls
+            <ChevronDown className="size-4 text-taupe" />
+          </span>
+        </div>
+        <div className="mx-5 mt-4 h-px bg-creme/[0.07]" />
+        <p className="mt-9 text-center text-[11px] tracking-[0.18em] text-taupe-2 uppercase">Arrivée</p>
+        <p className="mt-1 text-center text-[58px] leading-none font-light tracking-[-0.04em] text-creme tabular-nums">
+          07:58<span className="text-taupe-2/70">:12</span>
+        </p>
+        <p className="mt-3 flex items-center justify-center gap-1.5 text-[12px] text-[#7fd49b]">
+          <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-[#7fd49b] opacity-60" /><span className="relative inline-flex size-2 rounded-full bg-[#7fd49b]" /></span>
+          Sur le site · 2 min d&apos;avance
+        </p>
+        <div className="mx-5 mt-8 flex items-center justify-between text-[13px]">
+          <span className="text-taupe">Bâtiment B · Halls 1 à 4</span>
+          <span className="text-creme tabular-nums">2 h 30</span>
+        </div>
+        <div className="mx-5 mt-3 grid grid-cols-4 gap-1.5 text-center text-[11px] text-creme">
+          {["Photo", "Signer", "Anomalie", "Note"].map((t) => (
+            <span key={t} className="rounded-full bg-creme/[0.07] py-2">{t}</span>
+          ))}
+        </div>
+        <div className="mx-5 mt-5 flex h-13 items-center justify-center gap-2 rounded-full bg-or text-[14px] font-medium text-[#1f1b16]">
+          <QrCode className="size-4" /> Pointer l&apos;arrivée
+        </div>
+        <div className="mx-5 mt-5 space-y-2">
+          {[["09:00", "Cabinet Delmas"], ["11:15", "Garage du Lot"]].map(([h, l]) => (
+            <div key={l} className="flex items-center gap-3 rounded-2xl bg-creme/[0.04] px-4 py-3 text-[12.5px]">
+              <span className="font-mono text-taupe-2">{h}</span>
+              <span className="text-creme">{l}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function Terrain() {
+  return (
+    <section id="terrain" className="relative scroll-mt-20 overflow-hidden border-t border-creme/[0.06]">
+      <div className="mx-auto max-w-6xl px-6 pt-24 md:pt-32">
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end">
           <TitreSection surtitre="Application terrain" affirmation="Vos équipes sur le terrain, enfin reliées au bureau." />
           <Apparition delai={80}>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-taupe">
-              Chaque agent a sa tournée sur son téléphone. Ce qu&apos;il fait sur place arrive directement dans le logiciel.
+            <p className="max-w-lg text-lg leading-relaxed text-taupe">
+              Chaque agent a sa tournée sur son téléphone. Ce qu&apos;il fait sur place arrive au bureau à la seconde.
             </p>
-            <div className="mt-8 grid gap-x-6 gap-y-5 sm:grid-cols-2">
-              {[
-                [QrCode, "Pointage", "Arrivée et départ par QR code, sur chaque site"],
-                [Camera, "Preuves", "Photos, signatures et anomalies, rattachées au passage"],
-                [CalendarDays, "Absences", "Congés demandés depuis le téléphone, remplaçant proposé"],
-                [WifiOff, "Hors réseau", "La tournée reste consultable, les saisies partent au retour du réseau"],
-                [Bell, "Alertes", "Retard d'arrivée, départ oublié, rappel de la veille"],
-                [Smartphone, "S'installe comme une appli", "Sans passer par un magasin d'applications"],
-              ].map(([I, t, d]) => {
-                const Icone = I as typeof QrCode;
-                return (
-                  <div key={t as string} className="flex gap-3">
-                    <Icone className="mt-0.5 size-5 shrink-0 text-lagon" aria-hidden />
-                    <div>
-                      <p className="font-medium text-creme">{t as string}</p>
-                      <p className="mt-0.5 text-sm text-taupe">{d as string}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
           </Apparition>
         </div>
+      </div>
+
+      <Apparition delai={120}>
+        <div className="relative mx-auto mt-12 max-w-6xl px-6 md:mt-16" aria-hidden>
+          <div className="pointer-events-none absolute -top-24 left-[20%] h-[420px] w-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(226,201,159,0.16),transparent)] blur-2xl" />
+          <div className="relative h-[640px] [mask-image:linear-gradient(to_bottom,black_78%,transparent)] max-md:h-[540px]">
+            <div className="absolute top-0 left-[17%] hidden w-[900px] md:block">
+              <EcranSuivi />
+            </div>
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 md:top-[150px] md:left-0 md:translate-x-0">
+              <TelephoneAgent />
+            </div>
+          </div>
+        </div>
+      </Apparition>
+
+      <div className="mx-auto max-w-6xl px-6 pt-4 pb-24 md:pb-32">
+        <Apparition delai={60}>
+          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              [QrCode, "Pointage", "Arrivée et départ par QR code, sur chaque site"],
+              [Camera, "Preuves", "Photos, signatures et anomalies, rattachées au passage"],
+              [CalendarDays, "Absences", "Congés demandés depuis le téléphone, remplaçant proposé"],
+              [WifiOff, "Hors réseau", "La tournée reste consultable, les saisies partent au retour du réseau"],
+              [Bell, "Alertes", "Retard d'arrivée, départ oublié, rappel de la veille"],
+              [Smartphone, "S'installe comme une appli", "Sans passer par un magasin d'applications"],
+            ].map(([I, t, d]) => {
+              const Icone = I as typeof QrCode;
+              return (
+                <div key={t as string} className="flex gap-3">
+                  <Icone className="mt-0.5 size-5 shrink-0 text-lagon" aria-hidden />
+                  <div>
+                    <p className="font-medium text-creme">{t as string}</p>
+                    <p className="mt-0.5 text-sm text-taupe">{d as string}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </Apparition>
       </div>
     </section>
   );
