@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { LienBouton, cx } from "@/components/ui";
 import { marque, liensLogiciel } from "@/config/marque";
-import { categories, comparatifLogiciel, joursEssai, metiersLogiciel, modules, offresLogiciel, prixParMois, type CategorieModule } from "@/config/logiciel";
+import { categories, comparatifLogiciel, joursEssai, metiersLogiciel, modules, offresLogiciel, prixParMois, reconnaitreMetier, type CategorieModule } from "@/config/logiciel";
 import { Apparition } from "./Apparition";
 import { Fragment, TitreSection } from "./Sections";
 
@@ -439,6 +439,8 @@ export function Terrain() {
 
 export function CorpsDeMetier() {
   const [choix, setChoix] = useState(metiersLogiciel[0]!.cle);
+  const [phrase, setPhrase] = useState("");
+  const reconnu = phrase.trim().length >= 3 ? reconnaitreMetier(phrase) : null;
   const m = metiersLogiciel.find((x) => x.cle === choix) ?? metiersLogiciel[0]!;
   const prepare = [
     "Les modules utiles à votre métier, déjà activés",
@@ -451,7 +453,24 @@ export function CorpsDeMetier() {
       <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
         <TitreSection surtitre="Corps de métier" affirmation="Choisissez votre métier." precision="Le logiciel se prépare pour vous." />
         <Apparition delai={60}>
-          <div role="radiogroup" aria-label="Métier" className="mt-10 flex flex-wrap gap-2">
+          <div className="mt-10 max-w-xl">
+            <label htmlFor="activite" className="text-sm text-taupe">Décrivez votre activité, ou choisissez votre métier :</label>
+            <input
+              id="activite"
+              value={phrase}
+              onChange={(e) => {
+                setPhrase(e.target.value);
+                const m = reconnaitreMetier(e.target.value);
+                if (m) setChoix(m);
+              }}
+              placeholder="Ex. : plombier chauffagiste à Toulouse"
+              className="mt-2 h-12 w-full rounded-full border border-creme/10 bg-nuit-2 px-5 text-[15px] text-creme outline-none placeholder:text-taupe-2 focus:border-lagon/50"
+            />
+            <p className="mt-2 min-h-5 font-mono text-[12.5px] text-or" aria-live="polite">
+              {reconnu ? `Reconnu : ${metiersLogiciel.find((x) => x.cle === reconnu)?.nom}` : phrase.trim().length >= 3 ? "Pas reconnu : choisissez votre métier ci-dessous." : ""}
+            </p>
+          </div>
+          <div role="radiogroup" aria-label="Métier" className="mt-4 flex flex-wrap gap-2">
             {metiersLogiciel.map((x) => (
               <button
                 key={x.cle}

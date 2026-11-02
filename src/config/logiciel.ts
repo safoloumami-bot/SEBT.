@@ -159,3 +159,28 @@ export const metiersLogiciel: MetierLogiciel[] = [
     assistant: "Applique le bon taux selon que le travail touche ou non le logement.",
   },
 ];
+
+/** Mots qui désignent chaque métier (version courte de TRADE_KEYWORDS du dépôt Quercy). */
+const motsMetiers: Record<string, string[]> = {
+  cleaning: ["nettoyage", "menage", "proprete", "vitrerie", "vitres", "entretien de bureaux", "parties communes", "desinfection"],
+  plumbing: ["plombier", "plomberie", "chauffagiste", "chauffage", "chaudiere", "sanitaire", "salle de bain", "pompe a chaleur", "fuite", "climatisation"],
+  electrical: ["electricien", "electricite", "electrique", "domotique", "borne de recharge", "photovoltaique", "alarme", "cablage"],
+  masonry: ["macon", "maconnerie", "gros oeuvre", "beton", "terrassement", "extension", "batiment", "renovation complete"],
+  painting: ["peintre", "peinture", "platrier", "plaquiste", "placo", "papier peint", "ravalement", "carreleur", "carrelage"],
+  carpentry: ["menuisier", "menuiserie", "ebeniste", "agencement", "cuisiniste", "parquet", "fenetre", "dressing", "escalier"],
+  roofing: ["couvreur", "couverture", "toiture", "toit", "charpente", "charpentier", "zinguerie", "gouttiere", "demoussage"],
+  landscaping: ["paysagiste", "jardinier", "jardin", "espaces verts", "elagage", "tonte", "taille de haies"],
+  multiservice: ["multiservice", "multiservices", "bricolage", "petits travaux", "serrurier", "serrurerie", "montage de meubles"],
+};
+
+/** Reconnaît le métier dans une phrase (« plombier à Toulouse » → plumbing), ou null. */
+export function reconnaitreMetier(texte: string): string | null {
+  const t = texte.toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[̀-ͯ]/g, "");
+  let meilleur: string | null = null;
+  let max = 0;
+  for (const [cle, mots] of Object.entries(motsMetiers)) {
+    const n = mots.filter((m) => new RegExp(`(^|[^a-z])${m}(s|x|es)?($|[^a-z])`).test(t)).length;
+    if (n > max) [meilleur, max] = [cle, n];
+  }
+  return meilleur;
+}
