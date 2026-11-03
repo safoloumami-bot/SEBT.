@@ -3,11 +3,11 @@ import { Entete } from "@/components/marketing/Entete";
 import { Pied } from "@/components/marketing/Pied";
 import { Hero } from "@/components/marketing/Hero";
 import { SurMesure } from "@/components/marketing/SurMesure";
-import { PromessesSites, Services, Domaines, Agent, Pourquoi, Tarifs, Faq, AppelFinal } from "@/components/marketing/Sections";
+import { PromessesSites, Faq, AppelFinal } from "@/components/marketing/Sections";
 
 export const metadata: Metadata = {
-  title: "Sites web : création et hébergement",
-  description: "Créez votre site en une minute avec l'IA, hébergez-le avec domaine et emails, et faites réaliser vos applis et votre logo sur demande.",
+  title: "Sites et applis sur mesure",
+  description: "Voyez votre site en une minute, puis notre équipe le réalise avec vous : hébergement, domaine et emails gérés. Applis et logo sur demande.",
 };
 
 export default function PageSites() {
@@ -19,13 +19,10 @@ export default function PageSites() {
           <Hero />
         </div>
         <PromessesSites />
-        <Services />
         <SurMesure />
-        <Agent />
-        <Domaines />
-        <Pourquoi />
-        <Tarifs />
-        <Faq />
+        <div id="questions" className="scroll-mt-16">
+          <Faq />
+        </div>
         <AppelFinal />
       </main>
       <Pied />

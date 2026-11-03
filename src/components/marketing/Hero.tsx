@@ -2,10 +2,9 @@
 
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUp, Check, Lock, RotateCcw } from "lucide-react";
 import { genererSite, exemplesPrompts, type SiteGenere } from "@/lib/generateur";
-import { memoriserSite } from "@/lib/site-memorise";
+import { demanderSite } from "./SurMesure";
 import { ApercuSite } from "@/components/ApercuSite";
 import { Bouton } from "@/components/ui";
 import { marque } from "@/config/marque";
@@ -17,7 +16,6 @@ function slugDomaine(nom: string) {
 }
 
 export function Hero() {
-  const router = useRouter();
   const exemple = useMemo(() => genererSite(exemplesPrompts[0] ?? ""), []);
   const [prompt, setPrompt] = useState("");
   const [etape, setEtape] = useState(-1);
@@ -50,20 +48,20 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-6xl px-6 pt-16 pb-24 md:pt-24">
         <Link
-          href="/sites#agent"
+          href="/sites#sur-mesure"
           className="group inline-flex items-center gap-2 rounded-full border border-creme/10 bg-creme/[0.04] py-1.5 pr-3 pl-1.5 text-[13px] text-taupe transition hover:border-creme/20 hover:text-creme"
         >
-          <span className="rounded-full bg-lagon/15 px-2 py-0.5 text-[12px] font-medium text-or">Nouveau</span>
-          L&apos;agent IA qui demande avant d&apos;agir
+          <span className="rounded-full bg-lagon/15 px-2 py-0.5 text-[12px] font-medium text-or">Gratuit</span>
+          Votre aperçu en une minute, réalisé ensuite par notre équipe
           <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
         </Link>
 
         <h1 className="titre-pub mt-7 max-w-4xl text-[2.6rem] leading-[1.02] text-creme sm:text-6xl md:text-[4.5rem]">
-          Décrivez votre projet.<span className="block text-taupe">On le met en ligne.</span>
+          Décrivez votre projet.<span className="block text-taupe">On le réalise pour vous.</span>
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-taupe">
-          Site vitrine, boutique ou application : l&apos;IA le construit en une minute. {marque.nom} l&apos;héberge en Europe, avec domaine, emails et
-          sauvegardes.
+          Voyez en une minute à quoi pourrait ressembler votre site, gratuitement. Notre équipe le finalise avec vous, puis s&apos;occupe de tout :
+          hébergement en Europe, nom de domaine, emails et mises à jour.
         </p>
 
         {/* Le produit lui-même : le créateur IA */}
@@ -156,10 +154,10 @@ export function Hero() {
           {site && (
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Bouton taille="lg" variante="lagon" onClick={() => {
-                  memoriserSite(prompt, site);
-                  router.push(`/inscription?projet=${encodeURIComponent(prompt)}`);
+                  demanderSite(prompt, site);
+                  document.getElementById("sur-mesure")?.scrollIntoView({ behavior: "smooth" });
                 }}>
-                Publier ce site gratuitement
+                Je veux ce site <ArrowRight className="size-4" />
               </Bouton>
               <Bouton taille="lg" variante="nuit" onClick={() => lancer()}>
                 <RotateCcw className="size-4" /> Générer une autre version

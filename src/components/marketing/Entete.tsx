@@ -9,9 +9,9 @@ import { navigation, navigationSites, marque, liensLogiciel } from "@/config/mar
 // « logiciel » : site principal (logiciel de gestion) ; « sites » : création et hébergement de sites.
 export function Entete({ espace = "logiciel" }: { espace?: "logiciel" | "sites" }) {
   const liens = espace === "sites" ? navigationSites : navigation;
-  const connexion = espace === "sites" ? "/connexion" : liensLogiciel.connexion;
-  const commencer = espace === "sites" ? "/inscription" : liensLogiciel.essai;
-  const libelle = espace === "sites" ? "Créer mon site" : "Essai gratuit";
+  const connexion = liensLogiciel.connexion;
+  const commencer = espace === "sites" ? "/sites#sur-mesure" : liensLogiciel.essai;
+  const libelle = espace === "sites" ? "Demander un devis" : "Essai gratuit";
   const [ouvert, setOuvert] = useState(false);
   const [defile, setDefile] = useState(false);
 

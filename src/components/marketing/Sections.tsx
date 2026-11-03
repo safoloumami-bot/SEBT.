@@ -37,10 +37,10 @@ const ok = <Check className="inline size-3.5 text-lagon" aria-hidden />;
 
 export function PromessesSites() {
   const items = [
-    ["Même prix", "au renouvellement"],
-    ["Sans engagement", "facturé au mois"],
+    ["Aperçu gratuit", "avant tout devis"],
+    ["Fait avec vous", "retouches comprises"],
+    ["Tout est géré", "hébergement, domaine, emails"],
     ["Données en Europe", "conformes au RGPD"],
-    ["Support humain", "en français, 7 j/7"],
   ];
   return (
     <section aria-label="Nos engagements" className="border-y border-creme/[0.06]">
@@ -438,13 +438,13 @@ export function Tarifs({ titre = true }: { titre?: boolean }) {
 /* ---------- FAQ ---------- */
 
 const questions = [
-  ["Le prix augmente-t-il au renouvellement ?", "Non. Le prix affiché est celui que vous paierez au renouvellement, que vous soyez au mois ou à l'année. Si nos tarifs évoluent, les clients existants sont prévenus 60 jours avant et peuvent partir sans frais."],
-  ["Dois-je savoir coder ?", "Non. Le créateur IA construit votre site à partir d'une description et vous le modifiez par chat ou glisser-déposer. Les développeurs peuvent aussi déployer leur code depuis Git, en Node.js, Python, PHP ou Docker."],
-  ["Où sont hébergées mes données ?", "Dans des centres de données situés dans l'Union européenne. Vos données ne servent ni à entraîner des modèles d'IA ni à la publicité."],
-  ["Que peut faire l'agent IA sans mon accord ?", "Rien qui modifie votre site. Il analyse et propose ; toute action est soumise à votre validation, précédée d'une sauvegarde et annulable pendant 7 jours. Vous pouvez autoriser certaines actions récurrentes (ex. mises à jour de sécurité)."],
-  ["Puis-je migrer mon site existant ?", "Oui, gratuitement. Donnez-nous l'accès à votre ancien hébergeur et l'agent copie fichiers, bases de données et emails, vérifie que tout fonctionne, puis bascule le domaine sans coupure."],
-  ["Que se passe-t-il si je pars ?", "Vous exportez tout en une archive standard (fichiers, bases SQL, emails au format mbox, zone DNS). Votre domaine peut être transféré à tout moment, sans frais."],
-  ["Qu'est-ce qu'un crédit IA ?", "Une unité de consommation des fonctions IA : générer une page coûte environ 5 crédits, une question à l'agent 1 crédit, une optimisation complète 10 crédits. Les crédits non utilisés sont reportés selon votre offre."],
+  ["Combien coûte un site ?", "Chaque projet a son devis, gratuit et sans engagement : la création, puis un forfait mensuel qui comprend l'hébergement, le nom de domaine, les emails professionnels, les sauvegardes et les mises à jour. Vous savez exactement ce que vous paierez avant de commencer."],
+  ["À quoi sert l'aperçu ?", "À voir en une minute une première idée de votre site, à partir de quelques mots. Il sert de point de départ : notre équipe reprend vos textes, vos photos et vos couleurs, et l'ajuste avec vous."],
+  ["Dois-je m'occuper de quelque chose ?", "Non. Nous gérons l'hébergement, le nom de domaine, les adresses email, le certificat de sécurité et les sauvegardes. Vous nous envoyez vos demandes de modification, nous les faisons."],
+  ["Où sont hébergées mes données ?", "Dans l'Union européenne, conformément au RGPD. Vos données ne servent ni à la publicité ni à entraîner des modèles d'IA."],
+  ["Puis-je reprendre mon site existant ?", "Oui. Nous récupérons vos contenus et votre nom de domaine, puis basculons sans coupure."],
+  ["Le site est-il relié au logiciel ?", "Il peut l'être : prise de rendez-vous branchée sur votre agenda, demandes de devis qui arrivent dans votre logiciel, prestations reprises de votre catalogue."],
+  ["Que se passe-t-il si je pars ?", "Le site et le nom de domaine sont à vous. Nous vous remettons les fichiers et transférons le domaine, sans frais."],
 ];
 
 export function Faq() {
@@ -455,7 +455,7 @@ export function Faq() {
         <div>
           <TitreSection surtitre="Questions fréquentes" affirmation="Tout ce que vous vous demandez." />
           <p className="mt-5 text-taupe">
-            Une autre question ? <a href={`mailto:${marque.emailSupport}`} className="text-creme underline decoration-creme/30 underline-offset-4 hover:decoration-lagon">Écrivez-nous</a>, on répond en français, 7 jours sur 7.
+            Une autre question ? <a href={`mailto:${marque.emailSupport}`} className="text-creme underline decoration-creme/30 underline-offset-4 hover:decoration-lagon">Écrivez-nous</a>.
           </p>
         </div>
         <div className="divide-y divide-creme/[0.08] border-y border-creme/[0.08]">
@@ -493,10 +493,15 @@ export function AppelFinal() {
           <h2 className="titre-pub mx-auto mt-8 max-w-3xl text-[2.5rem] leading-[1.04] text-creme md:text-7xl">
             Le bon moment,<span className="block text-taupe">c&apos;est maintenant.</span>
           </h2>
-          <p className="mx-auto mt-6 max-w-md text-lg text-taupe">Essai gratuit 14 jours, sans carte bancaire. Migration offerte.</p>
-          <LienBouton href="/inscription" variante="lagon" taille="xl" className="mt-10">
-            Créer mon compte <ArrowRight className="size-4" />
-          </LienBouton>
+          <p className="mx-auto mt-6 max-w-md text-lg text-taupe">L&apos;aperçu est gratuit. Le devis aussi.</p>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <LienBouton href="/sites#createur" variante="lagon" taille="xl">
+              Voir mon site en une minute <ArrowRight className="size-4" />
+            </LienBouton>
+            <LienBouton href="/sites#sur-mesure" variante="nuit" taille="xl">
+              Demander un devis
+            </LienBouton>
+          </div>
         </Apparition>
       </div>
     </section>

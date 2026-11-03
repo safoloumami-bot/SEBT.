@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { AppWindow, Check, IdCard, Palette, Send, Smartphone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AppWindow, Check, Globe, IdCard, Palette, Send, Smartphone } from "lucide-react";
+import type { SiteGenere } from "@/lib/generateur";
 import { Bouton, cx } from "@/components/ui";
 import { marque } from "@/config/marque";
 import { Apparition } from "./Apparition";
@@ -10,6 +11,18 @@ import { TitreSection } from "./Sections";
 // Services sur demande : réalisés par l'équipe, sur devis. Les visuels sont des illustrations.
 
 export const servicesSurMesure = [
+  {
+    cle: "site",
+    icone: Globe,
+    titre: "Site web",
+    texte: "Votre site vitrine ou boutique, conçu avec vous à partir de l'aperçu, puis hébergé et entretenu par notre équipe. Vous n'avez rien à gérer.",
+    points: [
+      "Textes, photos et couleurs ajustés avec vous",
+      "Hébergement en Europe et certificat de sécurité",
+      "Nom de domaine et emails professionnels",
+      "Sauvegardes et mises à jour comprises",
+    ],
+  },
   {
     cle: "appli-web",
     icone: AppWindow,
@@ -96,11 +109,34 @@ function Visuel() {
   );
 }
 
+const EVENEMENT = "sebt:demande-site";
+
+/** Depuis l'aperçu du créateur : préremplit la demande de devis avec le site généré. */
+export function demanderSite(description: string, site: SiteGenere) {
+  const message = [
+    `Je voudrais un site à partir de cet aperçu : « ${site.nom} » (${site.secteur}${site.ville ? `, ${site.ville}` : ""}).`,
+    description.trim() ? `Ma description : ${description.trim()}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  window.dispatchEvent(new CustomEvent(EVENEMENT, { detail: { message } }));
+}
+
 /** Demande de devis : prépare un email à l'équipe (rien n'est envoyé sans l'utilisateur). */
 function Demande() {
   const [choix, setChoix] = useState<string[]>([]);
   const [nom, setNom] = useState("");
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    const ecoute = (e: Event) => {
+      const detail = (e as CustomEvent<{ message: string }>).detail;
+      setChoix((c) => (c.includes("site") ? c : ["site", ...c]));
+      setMessage(detail.message);
+    };
+    window.addEventListener(EVENEMENT, ecoute);
+    return () => window.removeEventListener(EVENEMENT, ecoute);
+  }, []);
   const pret = choix.length > 0 && message.trim().length >= 10;
 
   function envoyer(e: React.FormEvent) {
@@ -173,10 +209,10 @@ export function SurMesure() {
       <div className="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
         <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <TitreSection surtitre="Sur mesure" affirmation="Applis, logo, identité." precision="Sur demande, faits pour vous." />
+            <TitreSection surtitre="Sur mesure" affirmation="Site, applis, logo." precision="Réalisés pour vous, sur devis." />
             <Apparition delai={80}>
               <p className="mt-6 max-w-lg text-lg leading-relaxed text-taupe">
-                Quand le créateur ne suffit plus, notre équipe s&apos;en charge : une appli à votre nom, un logo qui vous ressemble, des supports à vos couleurs. Sur devis, avec une proposition avant de vous engager.
+                Notre équipe réalise votre site à partir de l&apos;aperçu, votre appli à votre nom, un logo qui vous ressemble et des supports à vos couleurs. Chaque projet a son devis, avec une proposition avant de vous engager.
               </p>
             </Apparition>
           </div>
@@ -185,13 +221,19 @@ export function SurMesure() {
           </Apparition>
         </div>
 
-        <Apparition delai={60} className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Apparition delai={60} className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {servicesSurMesure.map(({ cle, icone: Icone, titre, texte, points }) => (
-            <div key={cle} className="flex flex-col rounded-2xl border border-creme/[0.08] bg-nuit-2 p-5">
+            <div
+              key={cle}
+              className={cx(
+                "flex flex-col rounded-2xl border border-creme/[0.08] bg-nuit-2 p-5",
+                cle === "site" && "border-lagon/25 sm:col-span-2 lg:col-span-2",
+              )}
+            >
               <Icone className="size-5 text-lagon" aria-hidden />
               <p className="mt-4 font-medium text-creme">{titre}</p>
               <p className="mt-1.5 text-sm text-taupe">{texte}</p>
-              <ul className="mt-4 space-y-1.5 text-[13px] text-taupe">
+              <ul className={cx("mt-4 gap-x-6 gap-y-1.5 text-[13px] text-taupe", cle === "site" ? "grid sm:grid-cols-2" : "space-y-1.5")}>
                 {points.map((p) => (
                   <li key={p} className="flex gap-2"><Check className="mt-0.5 size-3.5 shrink-0 text-lagon" aria-hidden /> {p}</li>
                 ))}

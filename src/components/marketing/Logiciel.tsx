@@ -897,11 +897,11 @@ export function SitesWeb() {
             Votre site, vos applis, votre logo. <span className="text-taupe">Au même endroit que le reste.</span>
           </h2>
           <p className="mt-5 max-w-lg text-taupe">
-            Décrivez votre activité, le créateur compose votre site : domaine, emails professionnels et hébergement inclus, dès 3,90 € par mois. Et sur demande, notre équipe réalise vos applis et votre identité visuelle.
+            Voyez votre site en une minute, gratuitement. Notre équipe le réalise ensuite avec vous, et s&apos;occupe de l&apos;hébergement, du nom de domaine et des emails. Applis et identité visuelle sur demande.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <LienBouton href="/sites" variante="nuit" taille="lg">
-              Découvrir les sites web <ArrowRight className="size-4" />
+              Voir mon site en une minute <ArrowRight className="size-4" />
             </LienBouton>
             <LienBouton href="/sites#sur-mesure" variante="fantomeNuit" taille="lg">
               Applis et logo sur demande
@@ -909,7 +909,7 @@ export function SitesWeb() {
           </div>
         </div>
         <Fragment className="space-y-2 p-5 font-sans text-[14px]">
-          {["Créateur de site IA, 38 métiers", "Hébergement, domaines et emails professionnels", "Applis web et App Store, sur demande", "Logo et identité visuelle, sur demande"].map((t) => (
+          {["Aperçu gratuit de votre site en une minute", "Site réalisé avec vous, sur devis", "Hébergement, domaine et emails gérés pour vous", "Applis, logo et identité visuelle sur demande"].map((t) => (
             <p key={t} className="flex items-center gap-2.5 text-creme"><Check className="size-4 text-lagon" aria-hidden /> {t}</p>
           ))}
         </Fragment>

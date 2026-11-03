@@ -31,12 +31,10 @@ export const navigation = [
   { label: "Sites et applis", href: "/sites" },
 ] as const;
 
-/** Menu des pages « Sites web » (création et hébergement de sites). */
+/** Menu des pages « Sites et applis » (réalisation sur devis). */
 export const navigationSites = [
-  { label: "Créateur IA", href: "/sites#createur" },
-  { label: "Hébergement", href: "/sites#services" },
-  { label: "Domaines", href: "/sites#domaines" },
-  { label: "Applis et logo", href: "/sites#sur-mesure" },
-  { label: "Tarifs", href: "/sites/tarifs" },
+  { label: "Aperçu gratuit", href: "/sites#createur" },
+  { label: "Sur mesure", href: "/sites#sur-mesure" },
+  { label: "Questions", href: "/sites#questions" },
   { label: "Logiciel de gestion", href: "/" },
 ] as const;
