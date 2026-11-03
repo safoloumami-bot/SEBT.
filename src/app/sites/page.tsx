@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Entete } from "@/components/marketing/Entete";
 import { Pied } from "@/components/marketing/Pied";
 import { Hero } from "@/components/marketing/Hero";
+import { SurMesure } from "@/components/marketing/SurMesure";
 import { PromessesSites, Services, Domaines, Agent, Pourquoi, Tarifs, Faq, AppelFinal } from "@/components/marketing/Sections";
 
 export const metadata: Metadata = {
   title: "Sites web : création et hébergement",
-  description: "Créez votre site en une minute avec l'IA, et hébergez-le avec domaine, emails et sauvegardes.",
+  description: "Créez votre site en une minute avec l'IA, hébergez-le avec domaine et emails, et faites réaliser vos applis et votre logo sur demande.",
 };
 
 export default function PageSites() {
@@ -19,6 +20,7 @@ export default function PageSites() {
         </div>
         <PromessesSites />
         <Services />
+        <SurMesure />
         <Agent />
         <Domaines />
         <Pourquoi />
