@@ -1,5 +1,6 @@
 import { Entete } from "@/components/marketing/Entete";
 import { Pied } from "@/components/marketing/Pied";
+import { Presentation } from "@/components/marketing/Presentation";
 import {
   HeroLogiciel, PromessesLogiciel, Modules, Assistant, FactureElectronique, Terrain, CorpsDeMetier, Partout, Securite, TarifsLogiciel, SitesWeb, FaqLogiciel, AppelLogiciel,
 } from "@/components/marketing/Logiciel";
@@ -11,6 +12,7 @@ export default function Accueil() {
       <main>
         <HeroLogiciel />
         <PromessesLogiciel />
+        <Presentation />
         <Modules />
         <CorpsDeMetier />
         <Assistant />
