@@ -1,0 +1,8 @@
+# Site public sebt (Next.js) sur Netlify.
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
