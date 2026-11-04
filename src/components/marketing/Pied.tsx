@@ -14,17 +14,17 @@ const colonnes = [
     ],
   },
   {
-    titre: "Sites web",
+    titre: "Sites et applis",
     liens: [
-      ["Créateur de site IA", "/sites#createur"],
-      ["Hébergement et WordPress", "/sites#services"],
-      ["Noms de domaine", "/sites#domaines"],
-      ["Tarifs des sites", "/sites/tarifs"],
+      ["Aperçu gratuit de votre site", "/sites#createur"],
+      ["Sites, applis et logo sur mesure", "/sites#sur-mesure"],
+      ["Questions sur les sites", "/sites#questions"],
     ],
   },
   {
     titre: "Ressources",
     liens: [
+      ["sebt en vidéo", "/#presentation"],
       ["Partout, même hors ligne", "/#partout"],
       ["Sécurité", "/#securite"],
       ["Questions fréquentes", "/#faq"],
