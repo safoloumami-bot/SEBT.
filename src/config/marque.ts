@@ -10,10 +10,11 @@ export const marque = {
   emailCommercial: "commercial@sebt.cloud",
   annee: 2026,
   /**
-   * Adresse de l'application de gestion (le dépôt Quercy déployé).
-   * À remplacer par l'adresse réelle de votre déploiement.
+   * Adresse de l'application de gestion (le dépôt Quercy déployé). Réglable sans toucher au
+   * code avec NEXT_PUBLIC_URL_LOGICIEL ; par défaut, l'adresse Netlify en attendant
+   * app.sebt.cloud.
    */
-  urlLogiciel: "https://app.sebt.cloud",
+  urlLogiciel: (process.env.NEXT_PUBLIC_URL_LOGICIEL || "https://radiant-vacherin-c49bd4.netlify.app").replace(/\/$/, ""),
 } as const;
 
 export const liensLogiciel = {
