@@ -78,7 +78,7 @@ function Formulaire() {
           </div>
         </div>
         <Bouton type="submit" taille="lg" className="w-full">{projet ? "Créer mon compte et publier" : "Commencer l'essai gratuit"}</Bouton>
-        <p className="text-center text-xs text-gris">En continuant, vous acceptez les conditions d&apos;utilisation et la politique de confidentialité.</p>
+        <p className="text-center text-xs text-gris">En continuant, vous acceptez les <Link href="/cgu" className="underline underline-offset-2">conditions d&apos;utilisation</Link>, les <Link href="/cgv" className="underline underline-offset-2">conditions de vente</Link> et la <Link href="/confidentialite" className="underline underline-offset-2">politique de confidentialité</Link>.</p>
       </form>
     </CadreAuth>
   );
