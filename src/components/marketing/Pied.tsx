@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui";
+import { InfosLegales } from "@/components/legal/InfosLegales";
 import { marque, liensLogiciel } from "@/config/marque";
 
 const colonnes = [
@@ -64,12 +65,7 @@ export function Pied() {
         </div>
         <div className="mt-16 flex flex-col justify-between gap-4 border-t border-creme/[0.06] pt-6 text-[13px] text-taupe-2 md:flex-row">
           <p>© {marque.annee} {marque.nom}. Prix affichés hors taxes.</p>
-          <div className="flex flex-wrap gap-5">
-            <Link href="/mentions-legales" className="hover:text-creme">Mentions légales</Link>
-            <Link href="/confidentialite" className="hover:text-creme">Confidentialité</Link>
-            <Link href="/cgu" className="hover:text-creme">CGU</Link>
-            <Link href="/cgv" className="hover:text-creme">CGV</Link>
-          </div>
+          <InfosLegales />
         </div>
       </div>
     </footer>
