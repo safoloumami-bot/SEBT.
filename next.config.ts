@@ -5,7 +5,7 @@ const isStatic = process.env.STATIC_EXPORT === "1";
 
 // Adresse du logiciel (même réglage que src/config/marque.ts).
 const logiciel = (
-  process.env.NEXT_PUBLIC_URL_LOGICIEL || "https://radiant-vacherin-c49bd4.netlify.app"
+  process.env.NEXT_PUBLIC_URL_LOGICIEL || "https://sebt-t5gw.onrender.com"
 ).replace(/\/$/, "");
 
 const config: NextConfig = {

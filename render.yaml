@@ -1,0 +1,18 @@
+# Site public sebt (vitrine) sur Render, offre gratuite, région Ohio.
+services:
+  - type: web
+    name: sebt-vitrine
+    runtime: node
+    plan: free
+    region: ohio
+    branch: main
+    autoDeploy: true
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    startCommand: node_modules/.bin/next start -p $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: NEXT_PUBLIC_URL_LOGICIEL
+        value: https://sebt-t5gw.onrender.com

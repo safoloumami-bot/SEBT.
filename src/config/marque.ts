@@ -11,10 +11,10 @@ export const marque = {
   annee: 2026,
   /**
    * Adresse de l'application de gestion (le dépôt Quercy déployé). Réglable sans toucher au
-   * code avec NEXT_PUBLIC_URL_LOGICIEL ; par défaut, l'adresse Netlify en attendant
+   * code avec NEXT_PUBLIC_URL_LOGICIEL ; par défaut, l'adresse Render en attendant
    * app.sebt.cloud.
    */
-  urlLogiciel: (process.env.NEXT_PUBLIC_URL_LOGICIEL || "https://radiant-vacherin-c49bd4.netlify.app").replace(/\/$/, ""),
+  urlLogiciel: (process.env.NEXT_PUBLIC_URL_LOGICIEL || "https://sebt-t5gw.onrender.com").replace(/\/$/, ""),
 } as const;
 
 export const liensLogiciel = {
